@@ -1,0 +1,965 @@
+{
+ "updated": "2026-12-14",
+ "source": "Hugging Face (file sizes of public GGUF downloads)",
+ "models": [
+  {
+   "repo": "unsloth/Qwen3.5-0.8B-GGUF",
+   "name": "Qwen 3.5 0.8B",
+   "maker": "Alibaba Qwen",
+   "uses": [
+    "chat"
+   ],
+   "kv_scale": 0.5,
+   "updated": "2026-03-02",
+   "files": {
+    "small": {
+     "quant": "UD-Q3_K_XL",
+     "gb": 0.49
+    },
+    "balanced": {
+     "quant": "UD-Q4_K_XL",
+     "gb": 0.56
+    },
+    "best": {
+     "quant": "Q8_0",
+     "gb": 0.81
+    }
+   },
+   "base": "quantized:Qwen/Qwen3.5-0.8B",
+   "active_b": 0.8,
+   "params_b": 0.8
+  },
+  {
+   "repo": "unsloth/gemma-4-E2B-it-GGUF",
+   "name": "Gemma 4 E2B",
+   "maker": "Google",
+   "uses": [
+    "chat",
+    "vision"
+   ],
+   "active_b": 2,
+   "kv_scale": 0.5,
+   "updated": "2026-07-17",
+   "files": {
+    "small": {
+     "quant": "UD-Q3_K_XL",
+     "gb": 2.92
+    },
+    "balanced": {
+     "quant": "UD-Q4_K_XL",
+     "gb": 3.18
+    },
+    "best": {
+     "quant": "Q8_0",
+     "gb": 5.15
+    }
+   },
+   "base": "quantized:google/gemma-4-E2B-it",
+   "params_b": 4.8
+  },
+  {
+   "repo": "unsloth/Qwen3.5-2B-GGUF",
+   "name": "Qwen 3.5 2B",
+   "maker": "Alibaba Qwen",
+   "uses": [
+    "chat"
+   ],
+   "kv_scale": 0.5,
+   "updated": "2026-03-02",
+   "files": {
+    "small": {
+     "quant": "UD-Q3_K_XL",
+     "gb": 1.16
+    },
+    "balanced": {
+     "quant": "UD-Q4_K_XL",
+     "gb": 1.34
+    },
+    "best": {
+     "quant": "Q8_0",
+     "gb": 2.01
+    }
+   },
+   "base": "quantized:Qwen/Qwen3.5-2B",
+   "active_b": 1.9,
+   "params_b": 1.9
+  },
+  {
+   "repo": "unsloth/Qwen3.5-4B-GGUF",
+   "name": "Qwen 3.5 4B",
+   "maker": "Alibaba Qwen",
+   "uses": [
+    "chat"
+   ],
+   "kv_scale": 0.5,
+   "updated": "2026-03-02",
+   "files": {
+    "small": {
+     "quant": "UD-Q3_K_XL",
+     "gb": 2.44
+    },
+    "balanced": {
+     "quant": "UD-Q4_K_XL",
+     "gb": 2.91
+    },
+    "best": {
+     "quant": "Q8_0",
+     "gb": 4.48
+    }
+   },
+   "base": "quantized:Qwen/Qwen3.5-4B",
+   "active_b": 4.2,
+   "params_b": 4.2
+  },
+  {
+   "repo": "Nanbeige/Nanbeige4.3-3B-GGUF",
+   "name": "Nanbeige 4.3 3B",
+   "maker": "Nanbeige",
+   "uses": [
+    "chat",
+    "coding",
+    "agents"
+   ],
+   "base": "Nanbeige/Nanbeige4.3-3B",
+   "kv_scale": 2,
+   "updated": "2026-12-09",
+   "files": {
+    "balanced": {
+     "quant": "Q4_K_M",
+     "gb": 2.79
+    },
+    "best": {
+     "quant": "Q8_0",
+     "gb": 4.43
+    }
+   },
+   "layers": 22,
+   "kv_heads": 8,
+   "head_dim": 128,
+   "max_ctx": 524288,
+   "params_b": 4.2,
+   "active_b": 4.2,
+   "note": "Nanbeige 4.3 3B runs its layers twice for every word (a \"looped\" design). The speeds below assume a normal model, so expect it to be slower, possibly about half. Long chats also need about twice the usual memory, which these numbers already include."
+  },
+  {
+   "repo": "unsloth/gemma-4-E4B-it-GGUF",
+   "name": "Gemma 4 E4B",
+   "maker": "Google",
+   "uses": [
+    "chat",
+    "vision"
+   ],
+   "active_b": 4,
+   "kv_scale": 0.5,
+   "updated": "2026-07-17",
+   "files": {
+    "small": {
+     "quant": "UD-Q3_K_XL",
+     "gb": 4.59
+    },
+    "balanced": {
+     "quant": "UD-Q4_K_XL",
+     "gb": 5.13
+    },
+    "best": {
+     "quant": "Q8_0",
+     "gb": 8.29
+    }
+   },
+   "base": "quantized:google/gemma-4-E4B-it",
+   "params_b": 7.8
+  },
+  {
+   "repo": "unsloth/Phi-4-mini-instruct-GGUF",
+   "name": "Phi-4 mini",
+   "maker": "Microsoft",
+   "uses": [
+    "chat"
+   ],
+   "updated": "2025-03-03",
+   "files": {
+    "small": {
+     "quant": "Q3_K_M",
+     "gb": 2.12
+    },
+    "balanced": {
+     "quant": "Q4_K_M",
+     "gb": 2.49
+    },
+    "best": {
+     "quant": "Q8_0",
+     "gb": 4.08
+    }
+   },
+   "base": "quantized:microsoft/Phi-4-mini-instruct",
+   "active_b": 3.8,
+   "params_b": 3.8
+  },
+  {
+   "repo": "unsloth/Qwen3.5-9B-GGUF",
+   "name": "Qwen 3.5 9B",
+   "maker": "Alibaba Qwen",
+   "uses": [
+    "chat"
+   ],
+   "kv_scale": 0.5,
+   "updated": "2026-03-02",
+   "files": {
+    "small": {
+     "quant": "UD-Q3_K_XL",
+     "gb": 5.05
+    },
+    "balanced": {
+     "quant": "UD-Q4_K_XL",
+     "gb": 5.97
+    },
+    "best": {
+     "quant": "Q8_0",
+     "gb": 9.53
+    }
+   },
+   "base": "quantized:Qwen/Qwen3.5-9B",
+   "active_b": 9.0,
+   "params_b": 9.0
+  },
+  {
+   "repo": "unsloth/gemma-4-12b-it-GGUF",
+   "name": "Gemma 4 12B",
+   "maker": "Google",
+   "uses": [
+    "chat",
+    "vision"
+   ],
+   "kv_scale": 0.5,
+   "updated": "2026-07-17",
+   "files": {
+    "small": {
+     "quant": "UD-Q3_K_XL",
+     "gb": 6.02
+    },
+    "balanced": {
+     "quant": "UD-Q4_K_XL",
+     "gb": 7.37
+    },
+    "best": {
+     "quant": "Q8_0",
+     "gb": 13.13
+    }
+   },
+   "base": "quantized:google/gemma-4-12B-it",
+   "active_b": 12.4,
+   "params_b": 12.4
+  },
+  {
+   "repo": "unsloth/gpt-oss-20b-GGUF",
+   "name": "gpt-oss 20B",
+   "maker": "OpenAI",
+   "uses": [
+    "chat",
+    "reasoning"
+   ],
+   "params_b": 21,
+   "active_b": 3.6,
+   "updated": "2025-12-19",
+   "files": {
+    "small": {
+     "quant": "Q3_K_M",
+     "gb": 11.51
+    },
+    "balanced": {
+     "quant": "UD-Q4_K_XL",
+     "gb": 11.87
+    },
+    "best": {
+     "quant": "Q8_0",
+     "gb": 12.11
+    }
+   },
+   "base": "quantized:openai/gpt-oss-20b"
+  },
+  {
+   "repo": "unsloth/LFM2.5-24B-A2B-GGUF",
+   "name": "LFM 2.5 24B-A2B",
+   "maker": "Liquid AI",
+   "uses": [
+    "chat"
+   ],
+   "kv_scale": 0.5,
+   "updated": "2026-10-20",
+   "files": {
+    "small": {
+     "quant": "UD-Q3_K_XL",
+     "gb": 10.95
+    },
+    "balanced": {
+     "quant": "UD-Q4_K_XL",
+     "gb": 14.88
+    },
+    "best": {
+     "quant": "Q8_0",
+     "gb": 25.49
+    }
+   },
+   "base": "quantized:LiquidAI/LFM2.5-24B-A2B",
+   "active_b": 2.0,
+   "params_b": 24.0
+  },
+  {
+   "repo": "unsloth/Devstral-Small-2-24B-Instruct-2512-GGUF",
+   "name": "Devstral Small 2 24B",
+   "maker": "Mistral AI",
+   "uses": [
+    "coding"
+   ],
+   "updated": "2025-12-15",
+   "files": {
+    "small": {
+     "quant": "UD-Q3_K_XL",
+     "gb": 11.85
+    },
+    "balanced": {
+     "quant": "UD-Q4_K_XL",
+     "gb": 14.51
+    },
+    "best": {
+     "quant": "Q8_0",
+     "gb": 25.06
+    }
+   },
+   "base": "quantized:mistralai/Devstral-Small-2-24B-Instruct-2512",
+   "active_b": 23.6,
+   "params_b": 23.6
+  },
+  {
+   "repo": "unsloth/Mistral-Small-3.2-24B-Instruct-2506-GGUF",
+   "name": "Mistral Small 3.2 24B",
+   "maker": "Mistral AI",
+   "uses": [
+    "chat",
+    "vision"
+   ],
+   "updated": "2025-08-26",
+   "files": {
+    "small": {
+     "quant": "UD-Q3_K_XL",
+     "gb": 11.85
+    },
+    "balanced": {
+     "quant": "UD-Q4_K_XL",
+     "gb": 14.55
+    },
+    "best": {
+     "quant": "Q8_0",
+     "gb": 25.05
+    }
+   },
+   "base": "quantized:mistralai/Mistral-Small-3.2-24B-Instruct-2506",
+   "active_b": 23.6,
+   "params_b": 23.6
+  },
+  {
+   "repo": "unsloth/gemma-4-26B-A4B-it-GGUF",
+   "name": "Gemma 4 26B-A4B",
+   "maker": "Google",
+   "uses": [
+    "chat",
+    "vision"
+   ],
+   "kv_scale": 0.5,
+   "updated": "2026-07-17",
+   "files": {
+    "small": {
+     "quant": "UD-Q3_K_XL",
+     "gb": 12.91
+    },
+    "balanced": {
+     "quant": "UD-Q4_K_XL",
+     "gb": 17.01
+    },
+    "best": {
+     "quant": "Q8_0",
+     "gb": 27.32
+    }
+   },
+   "base": "quantized:google/gemma-4-26B-A4B-it",
+   "active_b": 4.0,
+   "params_b": 25.7
+  },
+  {
+   "repo": "unsloth/Qwen3.8-27B-GGUF",
+   "name": "Qwen 3.8 27B",
+   "maker": "Alibaba Qwen",
+   "uses": [
+    "chat",
+    "reasoning"
+   ],
+   "kv_scale": 0.5,
+   "updated": "2026-11-12",
+   "files": {
+    "small": {
+     "quant": "UD-Q3_K_XL",
+     "gb": 13.15
+    },
+    "balanced": {
+     "quant": "UD-Q4_K_XL",
+     "gb": 17.66
+    },
+    "best": {
+     "quant": "Q8_0",
+     "gb": 29.05
+    }
+   },
+   "base": "quantized:Qwen/Qwen3.8-27B",
+   "active_b": 27.3,
+   "params_b": 27.3
+  },
+  {
+   "repo": "unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF",
+   "name": "Qwen3 Coder 30B-A3B",
+   "maker": "Alibaba Qwen",
+   "uses": [
+    "coding"
+   ],
+   "updated": "2026-01-30",
+   "files": {
+    "small": {
+     "quant": "UD-Q3_K_XL",
+     "gb": 13.81
+    },
+    "balanced": {
+     "quant": "UD-Q4_K_XL",
+     "gb": 17.67
+    },
+    "best": {
+     "quant": "Q8_0",
+     "gb": 32.48
+    }
+   },
+   "base": "quantized:Qwen/Qwen3-Coder-30B-A3B-Instruct",
+   "active_b": 3.0,
+   "params_b": 30.6
+  },
+  {
+   "repo": "unsloth/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF",
+   "name": "Nemotron 3.5 Lightning 30B-A3B",
+   "maker": "NVIDIA",
+   "uses": [
+    "chat",
+    "reasoning"
+   ],
+   "kv_scale": 0.5,
+   "updated": "2026-08-13",
+   "files": {
+    "small": {
+     "quant": "UD-Q3_K_XL",
+     "gb": 21.24
+    },
+    "balanced": {
+     "quant": "UD-Q4_K_XL",
+     "gb": 25.51
+    },
+    "best": {
+     "quant": "Q8_0",
+     "gb": 35.0
+    }
+   },
+   "base": "quantized:nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
+   "active_b": 3.0,
+   "params_b": 32.9
+  },
+  {
+   "repo": "unsloth/gemma-4-31B-it-GGUF",
+   "name": "Gemma 4 31B",
+   "maker": "Google",
+   "uses": [
+    "chat",
+    "vision"
+   ],
+   "kv_scale": 0.5,
+   "updated": "2026-07-17",
+   "files": {
+    "small": {
+     "quant": "UD-Q3_K_XL",
+     "gb": 15.38
+    },
+    "balanced": {
+     "quant": "UD-Q4_K_XL",
+     "gb": 18.82
+    },
+    "best": {
+     "quant": "Q8_0",
+     "gb": 33.15
+    }
+   },
+   "base": "quantized:google/gemma-4-31B-it",
+   "active_b": 31.2,
+   "params_b": 31.2
+  },
+  {
+   "repo": "unsloth/Qwen3.6-35B-A3B-GGUF",
+   "name": "Qwen 3.6 35B-A3B",
+   "maker": "Alibaba Qwen",
+   "uses": [
+    "chat",
+    "coding"
+   ],
+   "kv_scale": 0.5,
+   "updated": "2026-04-20",
+   "files": {
+    "small": {
+     "quant": "UD-Q3_K_XL",
+     "gb": 16.85
+    },
+    "balanced": {
+     "quant": "UD-Q4_K_XL",
+     "gb": 22.36
+    },
+    "best": {
+     "quant": "Q8_0",
+     "gb": 36.9
+    }
+   },
+   "base": "quantized:Qwen/Qwen3.6-35B-A3B",
+   "active_b": 3.0,
+   "params_b": 34.7
+  },
+  {
+   "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+   "name": "Qwen4 35B-A3B",
+   "maker": "Alibaba Qwen",
+   "uses": [
+    "chat",
+    "coding",
+    "vision"
+   ],
+   "note": "Includes an extra 11.5 GB lookup table that can sit in normal RAM instead of the graphics card.",
+   "ngram_b": 20,
+   "ram_table_frac": 0.327,
+   "kv_scale": 0.5,
+   "updated": "2026-12-09",
+   "files": {
+    "small": {
+     "quant": "UD-Q3_K_XL",
+     "gb": 30.88
+    },
+    "balanced": {
+     "quant": "UD-Q4_K_XL",
+     "gb": 36.24
+    },
+    "best": {
+     "quant": "Q8_0",
+     "gb": 62.0
+    }
+   },
+   "base": "quantized:Qwen/Qwen4-35B-A3B",
+   "active_b": 3.0,
+   "params_b": 58.4
+  },
+  {
+   "repo": "unsloth/Qwen3-Next-80B-A3B-Instruct-GGUF",
+   "name": "Qwen3 Next 80B-A3B",
+   "maker": "Alibaba Qwen",
+   "uses": [
+    "chat"
+   ],
+   "kv_scale": 0.5,
+   "updated": "2026-01-14",
+   "files": {
+    "small": {
+     "quant": "UD-Q3_K_XL",
+     "gb": 35.64
+    },
+    "balanced": {
+     "quant": "UD-Q4_K_XL",
+     "gb": 46.07
+    },
+    "best": {
+     "quant": "Q8_0",
+     "gb": 84.81
+    }
+   },
+   "base": "quantized:Qwen/Qwen3-Next-80B-A3B-Instruct",
+   "active_b": 3.0,
+   "params_b": 79.8
+  },
+  {
+   "repo": "unsloth/gpt-oss-120b-GGUF",
+   "name": "gpt-oss 120B",
+   "maker": "OpenAI",
+   "uses": [
+    "chat",
+    "reasoning"
+   ],
+   "params_b": 117,
+   "active_b": 5.1,
+   "updated": "2025-08-25",
+   "files": {
+    "small": {
+     "quant": "Q3_K_M",
+     "gb": 62.63
+    },
+    "balanced": {
+     "quant": "UD-Q4_K_XL",
+     "gb": 63.02
+    },
+    "best": {
+     "quant": "Q8_0",
+     "gb": 63.39
+    }
+   },
+   "base": "quantized:openai/gpt-oss-120b"
+  },
+  {
+   "repo": "unsloth/Qwen3.5-122B-A10B-GGUF",
+   "name": "Qwen 3.5 122B-A10B",
+   "maker": "Alibaba Qwen",
+   "uses": [
+    "chat",
+    "reasoning"
+   ],
+   "kv_scale": 0.5,
+   "updated": "2026-03-05",
+   "files": {
+    "small": {
+     "quant": "UD-Q3_K_XL",
+     "gb": 56.97
+    },
+    "balanced": {
+     "quant": "UD-Q4_K_XL",
+     "gb": 77.03
+    },
+    "best": {
+     "quant": "Q8_0",
+     "gb": 129.87
+    }
+   },
+   "base": "quantized:Qwen/Qwen3.5-122B-A10B",
+   "active_b": 10.0,
+   "params_b": 122.2
+  },
+  {
+   "repo": "unsloth/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF",
+   "name": "Nemotron 3.5 Bolt E4B",
+   "maker": "NVIDIA",
+   "uses": [
+    "chat"
+   ],
+   "active_b": 4,
+   "kv_scale": 0.5,
+   "base": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16",
+   "updated": "2026-10-24",
+   "files": {
+    "small": {
+     "quant": "UD-Q3_K_XL",
+     "gb": 4.22
+    },
+    "balanced": {
+     "quant": "UD-Q4_K_XL",
+     "gb": 5.06
+    },
+    "best": {
+     "quant": "UD-Q8_K_XL",
+     "gb": 8.19
+    }
+   },
+   "layers": 42,
+   "kv_heads": 2,
+   "head_dim": 256,
+   "full_attn_layers": 7,
+   "max_ctx": 65536,
+   "params_b": 8.0
+  },
+  {
+   "repo": "unsloth/Inkling-2-Mini-GGUF",
+   "name": "Inkling 2 Mini",
+   "maker": "Thinking Machines",
+   "uses": [
+    "chat",
+    "vision"
+   ],
+   "active_b": 5.4,
+   "kv_scale": 0.5,
+   "base": "thinkingmachines/Inkling-2-Mini",
+   "updated": "2026-11-23",
+   "files": {
+    "small": {
+     "quant": "UD-Q3_K_XL",
+     "gb": 13.63
+    },
+    "balanced": {
+     "quant": "UD-Q4_K_XL",
+     "gb": 17.63
+    },
+    "best": {
+     "quant": "UD-Q8_K_XL",
+     "gb": 22.87
+    }
+   },
+   "layers": 24,
+   "kv_heads": 8,
+   "head_dim": 128,
+   "params_b": 26.4
+  },
+  {
+   "repo": "unsloth/Ornith-1.5-122B-GGUF",
+   "name": "Ornith 1.5 122B",
+   "maker": "Ornith AI",
+   "uses": [
+    "coding",
+    "reasoning"
+   ],
+   "active_b": 10,
+   "kv_scale": 0.5,
+   "base": "ornith-ai/Ornith-1.5-122B",
+   "updated": "2026-10-21",
+   "files": {
+    "small": {
+     "quant": "UD-Q3_K_XL",
+     "gb": 59.76
+    },
+    "balanced": {
+     "quant": "UD-Q4_K_XL",
+     "gb": 79.71
+    },
+    "best": {
+     "quant": "Q8_0",
+     "gb": 132.56
+    }
+   },
+   "layers": 48,
+   "kv_heads": 2,
+   "head_dim": 256,
+   "full_attn_layers": 12,
+   "max_ctx": 262144,
+   "params_b": 125.1
+  },
+  {
+   "repo": "unsloth/Qwen3.8-Flash-Next-GGUF",
+   "name": "Qwen3.8 Flash Next",
+   "maker": "Alibaba Qwen",
+   "uses": [
+    "chat",
+    "vision"
+   ],
+   "active_b": 6,
+   "ngram_b": 51,
+   "ram_table_frac": 0.283,
+   "kv_scale": 0.5,
+   "note": "About 51B of its size is an n-gram lookup table that can sit in normal RAM instead of the graphics card.",
+   "base": "Qwen/Qwen3.8-Flash-Next",
+   "updated": "2026-11-13",
+   "files": {
+    "small": {
+     "quant": "UD-Q3_K_XL",
+     "gb": 89.46
+    },
+    "balanced": {
+     "quant": "UD-Q4_K_XL",
+     "gb": 111.33
+    },
+    "best": {
+     "quant": "Q8_0",
+     "gb": 199.29
+    }
+   },
+   "layers": 48,
+   "kv_heads": 2,
+   "head_dim": 256,
+   "full_attn_layers": 12,
+   "max_ctx": 262144,
+   "params_b": 180.0
+  },
+  {
+   "repo": "unsloth/GLM-5.3-Flash-GGUF",
+   "name": "GLM 5.3 Flash",
+   "maker": "Z.ai",
+   "uses": [
+    "chat",
+    "coding"
+   ],
+   "active_b": 18,
+   "kv_scale": 0.5,
+   "base": "zai-org/GLM-5.3-Flash",
+   "updated": "2026-10-05",
+   "files": {
+    "small": {
+     "quant": "UD-Q3_K_XL",
+     "gb": 147.54
+    },
+    "balanced": {
+     "quant": "UD-Q4_K_XL",
+     "gb": 199.71
+    },
+    "best": {
+     "quant": "Q8_0",
+     "gb": 340.98
+    }
+   },
+   "layers": 45,
+   "kv_heads": 64,
+   "head_dim": 64,
+   "max_ctx": 1048576,
+   "params_b": 321.3
+  },
+  {
+   "repo": "unsloth/DeepSeek-V4.1-Flash-1017-GGUF",
+   "name": "DeepSeek V4.1 Flash",
+   "maker": "DeepSeek",
+   "uses": [
+    "chat",
+    "coding",
+    "vision"
+   ],
+   "active_b": 16,
+   "kv_scale": 0.5,
+   "base": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "ngram_b": 196,
+   "ram_table_frac": 0.257,
+   "note": "About 196B of its size is an Engram lookup memory that can sit in normal RAM instead of the graphics card.",
+   "updated": "2026-11-15",
+   "files": {
+    "small": {
+     "quant": "UD-Q3_K_XL",
+     "gb": 485.07
+    },
+    "balanced": {
+     "quant": "UD-Q4_K_XL",
+     "gb": 500.71
+    },
+    "best": {
+     "quant": "UD-Q8_K_XL",
+     "gb": 508.38
+    }
+   },
+   "layers": 40,
+   "kv_heads": 1,
+   "head_dim": 512,
+   "max_ctx": 1048576,
+   "params_b": 763.2
+  },
+  {
+   "repo": "unsloth/Qwen3-4B-Instruct-2507-GGUF",
+   "name": "Qwen3 4B Instruct 2507",
+   "maker": "Alibaba Qwen",
+   "uses": [
+    "chat"
+   ],
+   "base": "Qwen/Qwen3-4B-Instruct-2507",
+   "updated": "2025-08-20",
+   "files": {
+    "small": {
+     "quant": "UD-Q3_K_XL",
+     "gb": 2.13
+    },
+    "balanced": {
+     "quant": "UD-Q4_K_XL",
+     "gb": 2.55
+    },
+    "best": {
+     "quant": "Q8_0",
+     "gb": 4.28
+    }
+   },
+   "layers": 36,
+   "kv_heads": 8,
+   "head_dim": 128,
+   "max_ctx": 262144,
+   "params_b": 4.0,
+   "active_b": 4.0
+  },
+  {
+   "repo": "unsloth/Ornith-1.0-9B-GGUF",
+   "name": "Ornith 1.0 9B",
+   "maker": "DeepReinforce",
+   "uses": [
+    "chat",
+    "reasoning"
+   ],
+   "base": "deepreinforce-ai/Ornith-1.0-9B",
+   "updated": "2026-07-18",
+   "files": {
+    "small": {
+     "quant": "UD-Q3_K_XL",
+     "gb": 5.11
+    },
+    "balanced": {
+     "quant": "UD-Q4_K_XL",
+     "gb": 5.98
+    },
+    "best": {
+     "quant": "Q8_0",
+     "gb": 9.53
+    }
+   },
+   "layers": 32,
+   "kv_heads": 4,
+   "head_dim": 256,
+   "full_attn_layers": 8,
+   "max_ctx": 262144,
+   "params_b": 9.0,
+   "active_b": 9.0
+  },
+  {
+   "repo": "unsloth/Qwen3.5-27B-GGUF",
+   "name": "Qwen3.5 27B",
+   "maker": "Alibaba Qwen",
+   "uses": [
+    "chat"
+   ],
+   "base": "Qwen/Qwen3.5-27B",
+   "kv_scale": 0.5,
+   "updated": "2026-03-05",
+   "files": {
+    "small": {
+     "quant": "UD-Q3_K_XL",
+     "gb": 14.44
+    },
+    "balanced": {
+     "quant": "UD-Q4_K_XL",
+     "gb": 17.62
+    },
+    "best": {
+     "quant": "Q8_0",
+     "gb": 28.6
+    }
+   },
+   "layers": 64,
+   "kv_heads": 4,
+   "head_dim": 256,
+   "full_attn_layers": 16,
+   "max_ctx": 262144,
+   "params_b": 27.8,
+   "active_b": 27.8
+  },
+  {
+   "repo": "unsloth/Qwen3-1.7B-GGUF",
+   "name": "Qwen3 1.7B",
+   "maker": "Alibaba Qwen",
+   "uses": [
+    "chat"
+   ],
+   "base": "Qwen/Qwen3-1.7B",
+   "updated": "2025-06-08",
+   "files": {
+    "small": {
+     "quant": "UD-Q3_K_XL",
+     "gb": 0.97
+    },
+    "balanced": {
+     "quant": "UD-Q4_K_XL",
+     "gb": 1.13
+    },
+    "best": {
+     "quant": "Q8_0",
+     "gb": 1.83
+    }
+   },
+   "layers": 28,
+   "kv_heads": 8,
+   "head_dim": 128,
+   "max_ctx": 40960,
+   "params_b": 2.0,
+   "active_b": 2.0
+  }
+ ]
+}

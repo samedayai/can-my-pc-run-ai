@@ -1,0 +1,34 @@
+{
+  "name": "can-my-pc-run-ai",
+  "version": "1.0.0",
+  "description": "Estimate which open-source LLMs your GPU, Mac or laptop can run: VRAM, download size and tokens/sec. Powers samedayai.co's free checker.",
+  "type": "module",
+  "main": "src/estimator.js",
+  "exports": {
+    ".": "./src/estimator.js",
+    "./data/models.json": "./data/models.json",
+    "./data/hardware.json": "./data/hardware.json"
+  },
+  "bin": {
+    "can-my-pc-run-ai": "bin/cli.js"
+  },
+  "files": ["src", "bin", "data"],
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "readme": "node scripts/gen-readme.mjs",
+    "demo": "python -m http.server 8080"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": ["llm", "local-ai", "vram", "gpu", "ollama", "llama-cpp", "gguf", "apple-silicon", "estimator"],
+  "homepage": "https://samedayai.co/tools/can-my-pc-run-ai",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/samedayai/can-my-pc-run-ai.git"
+  },
+  "bugs": "https://github.com/samedayai/can-my-pc-run-ai/issues",
+  "author": "Same Day AI (https://samedayai.co)",
+  "license": "MIT",
+  "private": true
+}
