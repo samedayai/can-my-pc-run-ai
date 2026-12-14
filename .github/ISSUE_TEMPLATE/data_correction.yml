@@ -1,0 +1,39 @@
+name: Data correction
+description: Report a model size, a GPU or Mac spec, or an estimate that looks wrong
+labels: ["data"]
+body:
+  - type: markdown
+    attributes:
+      value: Every number here should come from a primary source. Please include a link so we can check and fix it quickly.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What needs correcting?
+      options:
+        - data/models.json
+        - data/hardware.json
+        - An estimate (the maths)
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: What it says now
+      description: The entry, row or line as it is today.
+    validations:
+      required: true
+  - type: textarea
+    id: correct
+    attributes:
+      label: What it should say
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source link
+      description: The maker's own page is best (spec sheet, pricing page, model card or file list).
+      placeholder: https://
+    validations:
+      required: true
