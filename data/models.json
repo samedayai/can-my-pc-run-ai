@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14",
+ "updated": "2026-12-16",
  "source": "Hugging Face (file sizes of public GGUF downloads)",
  "models": [
   {
@@ -122,6 +122,7 @@
    ],
    "base": "Nanbeige/Nanbeige4.3-3B",
    "kv_scale": 2,
+   "note": "Nanbeige 4.3 3B runs its layers twice for every word (a \"looped\" design). The speeds below assume a normal model, so expect it to be slower, possibly about half. Long chats also need about twice the usual memory, which these numbers already include.",
    "updated": "2026-12-09",
    "files": {
     "balanced": {
@@ -138,8 +139,7 @@
    "head_dim": 128,
    "max_ctx": 524288,
    "params_b": 4.2,
-   "active_b": 4.2,
-   "note": "Nanbeige 4.3 3B runs its layers twice for every word (a \"looped\" design). The speeds below assume a normal model, so expect it to be slower, possibly about half. Long chats also need about twice the usual memory, which these numbers already include."
+   "active_b": 4.2
   },
   {
    "repo": "unsloth/gemma-4-E4B-it-GGUF",
@@ -802,7 +802,7 @@
    "params_b": 321.3
   },
   {
-   "repo": "unsloth/DeepSeek-V4.1-Flash-1017-GGUF",
+   "repo": "unsloth/DeepSeek-V4.1-Flash-1214-GGUF",
    "name": "DeepSeek V4.1 Flash",
    "maker": "DeepSeek",
    "uses": [
@@ -812,23 +812,23 @@
    ],
    "active_b": 16,
    "kv_scale": 0.5,
-   "base": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "base": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
    "ngram_b": 196,
    "ram_table_frac": 0.257,
    "note": "About 196B of its size is an Engram lookup memory that can sit in normal RAM instead of the graphics card.",
-   "updated": "2026-11-15",
+   "updated": "2026-12-15",
    "files": {
     "small": {
      "quant": "UD-Q3_K_XL",
-     "gb": 485.07
+     "gb": 491.21
     },
     "balanced": {
      "quant": "UD-Q4_K_XL",
-     "gb": 500.71
+     "gb": 506.85
     },
     "best": {
-     "quant": "UD-Q8_K_XL",
-     "gb": 508.38
+     "quant": "Q8_0",
+     "gb": 514.52
     }
    },
    "layers": 40,
