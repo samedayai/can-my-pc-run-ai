@@ -57,6 +57,7 @@
   .note { font-size: 13px; color: var(--muted); margin-top: 16px; }
   .cta { display: inline-block; margin-top: 8px; background: var(--sun); color: #fff; text-decoration: none; font-weight: 700; padding: 10px 16px; border-radius: 12px; }
   footer { margin-top: 32px; font-size: 13px; color: var(--muted); }
+.detect { margin: 0 0 10px; } .detect button { font: inherit; padding: 6px 12px; border: 1px solid var(--line); border-radius: 10px; background: #fff; cursor: pointer; }
 </style>
 </head>
 <body>
@@ -73,6 +74,7 @@
     <form id="f" autocomplete="off">
       <fieldset>
         <legend>Your computer</legend>
+        <p class="detect"><button type="button" id="detect">Detect my PC</button> <small id="found" role="status"></small></p>
         <div class="seg">
           <label><input type="radio" name="type" value="gpu" checked>GPU</label>
           <label><input type="radio" name="type" value="mac">Mac</label>
@@ -103,6 +105,7 @@
 
 <script type="module">
   import { estimate, speedWords, formatTps } from "../src/estimator.js";
+  import { detectHardware } from "../src/detect.js";
 
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -117,6 +120,18 @@
   }
   for (const m of hardware.macs) $("mac").append(new Option(m.name, m.id));
   $("gpu").value = "rtx-3060-12"; $("mac").value = "m2";
+
+  // "Detect my PC": the browser gives the GPU name only (never VRAM or RAM), so the user confirms
+  $("detect").addEventListener("click", () => {
+    const d = detectHardware(hardware);
+    let msg = "Your browser didn't share your graphics card. Pick it below.";
+    if (d && d.type === "gpu") { document.querySelector("input[name=type][value=gpu]").checked = true; $("gpu").value = d.id; msg = `Found ${d.name}.` + (d.variants ? " This card comes in different memory sizes, so check yours." : ""); }
+    else if (d && d.type === "mac") { document.querySelector("input[name=type][value=mac]").checked = true; if (d.id) $("mac").value = d.id; msg = d.id ? `Found ${d.name}. Set your memory below.` : "Found a Mac. Pick your chip below."; }
+    else if (d && d.type === "cpu") { document.querySelector("input[name=type][value=cpu]").checked = true; msg = `Found ${d.name} (built-in graphics).`; }
+    else if (d) msg = `Found ${d.name}, which isn't in the list yet.`;
+    $("found").textContent = msg + " RAM can't be read by browsers.";
+    document.querySelector("form")?.dispatchEvent(new Event("change", { bubbles: true }));
+  });
 
   // URL state: ?type=gpu&gpu=rtx-3060-12&ram=32&ramType=ddr4&use=any&ctx=8192
   const q = new URLSearchParams(location.search);

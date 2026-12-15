@@ -96,7 +96,7 @@ console.log(result.groups.well.map(describeRow));  // models that run at 10+ tok
 
 ```html
 <script type="module">
-  import { estimate } from "https://cdn.jsdelivr.net/gh/samedayai/can-my-pc-run-ai@v1.0.0/src/estimator.js";
+  import { estimate } from "https://cdn.jsdelivr.net/gh/samedayai/can-my-pc-run-ai@v1.1.0/src/estimator.js";
   const base = "https://cdn.jsdelivr.net/gh/samedayai/can-my-pc-run-ai@main/data/";
   const [models, hardware] = await Promise.all(["models.json", "hardware.json"].map((f) => fetch(base + f).then((r) => r.json())));
   const { groups } = estimate({ hardware: { type: "mac", id: "m4-pro", memory: 48 } }, { models, hardware });
@@ -181,6 +181,21 @@ Row = { model, level: "best"|"balanced"|"small", quant, sizeGb, kvGb, totalGb,
 | `kvCacheGb(model, ctx)` | KV cache size in GB |
 | `speedWords(tps)`, `formatTps(tps)` | `["Smooth", "about reading speed", "good"]`, `"7–13"` |
 | `ASSUMPTIONS`, `CONTEXTS`, `LEVELS`, `TIERS` | The constants below |
+
+### Detect the user's hardware (browser)
+
+`src/detect.js` (new in 1.1.0) guesses the graphics card or Mac chip from the browser's WebGL renderer string, the same as the **Detect my PC** button on [samedayai.co](https://samedayai.co/tools/can-my-pc-run-ai).
+
+```js
+import { detectHardware, matchHardware } from "can-my-pc-run-ai/detect";
+const d = detectHardware(hardware);   // { type: "gpu", id: "rtx-4080-laptop", name: "NVIDIA GeForce RTX 4080 Laptop GPU", variants: 0 }
+matchHardware("ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Pro, Unspecified Version)", hardware);   // { type: "mac", id: "m2-pro", ... }
+```
+
+- Laptop GPUs match the laptop entry (an RTX 4080 Laptop has 12 GB, not the desktop card's 16 GB).
+- `variants > 0` means the card is sold with different memory sizes (e.g. RTX 4060 Ti 8/16 GB): ask the user.
+- `type: "cpu"` means only built-in graphics were reported. A laptop may also have a separate NVIDIA/AMD card the browser isn't using.
+- Browsers never reveal VRAM or system RAM, and Safari hides the chip name. Always let the user confirm.
 
 ## How the maths works
 
