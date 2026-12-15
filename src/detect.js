@@ -62,7 +62,16 @@ export function matchHardware(renderer, hw) {
   return { type: "unknown", name };
 }
 
-/** Browser convenience: read the renderer and match it. */
+/**
+ * True on phones and tablets, where there is no PC to detect (an iPhone reports "Apple GPU", which would look like a Mac).
+ * An iPad says "Macintosh" but has a touch screen; no Mac does.
+ */
+export function isHandheld(nav = globalThis.navigator) {
+  const ua = (nav && nav.userAgent) || "";
+  return /Android|iPhone|iPad|iPod|Mobile/i.test(ua) || (/Macintosh/.test(ua) && nav.maxTouchPoints > 1);
+}
+
+/** Browser convenience: read the renderer and match it. Returns null on phones and tablets. */
 export function detectHardware(hw) {
-  return matchHardware(rendererString(), hw);
+  return isHandheld() ? null : matchHardware(rendererString(), hw);
 }

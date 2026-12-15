@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { matchHardware, cleanRenderer } from "../src/detect.js";
+import { matchHardware, cleanRenderer, isHandheld } from "../src/detect.js";
 
 const hw = JSON.parse(readFileSync(new URL("../data/hardware.json", import.meta.url), "utf8"));
 const m = (s) => matchHardware(s, hw);
@@ -29,4 +29,11 @@ test("Macs, built-in graphics, unknown and empty", () => {
   assert.equal(m("ANGLE (Intel, Intel(R) UHD Graphics 620 (0x00005917) Direct3D11)").type, "cpu");
   assert.equal(m("NVIDIA GeForce GTX 1060 6GB/PCIe/SSE2").type, "unknown");
   assert.equal(m(""), null);
+});
+test("phones and tablets are not treated as PCs or Macs", () => {
+  assert.equal(isHandheld({ userAgent: "Mozilla/5.0 (iPhone; CPU iPhone OS 19_0 like Mac OS X) Mobile/15E148", maxTouchPoints: 5 }), true);
+  assert.equal(isHandheld({ userAgent: "Mozilla/5.0 (Linux; Android 16; Pixel 10) Mobile Safari/537.36", maxTouchPoints: 5 }), true);
+  assert.equal(isHandheld({ userAgent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)", maxTouchPoints: 5 }), true);
+  assert.equal(isHandheld({ userAgent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)", maxTouchPoints: 0 }), false);
+  assert.equal(isHandheld({ userAgent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64)", maxTouchPoints: 10 }), false);
 });

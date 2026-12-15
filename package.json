@@ -1,6 +1,6 @@
 {
   "name": "can-my-pc-run-ai",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Estimate which open-source LLMs your GPU, Mac or laptop can run: VRAM, download size and tokens/sec. Powers samedayai.co's free checker.",
   "type": "module",
   "main": "src/estimator.js",

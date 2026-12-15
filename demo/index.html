@@ -105,7 +105,7 @@
 
 <script type="module">
   import { estimate, speedWords, formatTps } from "../src/estimator.js";
-  import { detectHardware } from "../src/detect.js";
+  import { detectHardware, isHandheld } from "../src/detect.js";
 
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -122,6 +122,7 @@
   $("gpu").value = "rtx-3060-12"; $("mac").value = "m2";
 
   // "Detect my PC": the browser gives the GPU name only (never VRAM or RAM), so the user confirms
+  if (isHandheld()) { $("detect").hidden = true; $("found").textContent = "On a phone or tablet? Pick your computer below, or open this page on it to detect it."; }
   $("detect").addEventListener("click", () => {
     const d = detectHardware(hardware);
     let msg = "Your browser didn't share your graphics card. Pick it below.";
