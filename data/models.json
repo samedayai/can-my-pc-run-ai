@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16",
+ "updated": "2026-12-17",
  "source": "Hugging Face (file sizes of public GGUF downloads)",
  "models": [
   {
@@ -532,7 +532,7 @@
     "coding",
     "vision"
    ],
-   "note": "Includes an extra 11.5 GB lookup table that can sit in normal RAM instead of the graphics card.",
+   "note": "Includes an extra 11.5 GB lookup table that can sit in normal RAM instead of the graphics card. Too big for your PC? Unsloth lists smaller 2-bit versions, from a 23.4 GB download, for 12 to 16 GB of graphics memory and RAM added together. They read the table from a fast SSD, and this page does not count them.",
    "ngram_b": 20,
    "ram_table_frac": 0.327,
    "kv_scale": 0.5,
