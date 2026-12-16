@@ -2,6 +2,7 @@
 // Run after changing the data:  node scripts/gen-readme.mjs      CI fails if README.md is out of date.
 import { readFileSync, writeFileSync } from "node:fs";
 import { estimate, formatTps } from "../src/estimator.js";
+import { warmSeconds } from "../src/make.js";
 
 const root = new URL("../", import.meta.url);
 const read = (p) => JSON.parse(readFileSync(new URL(p, root), "utf8"));
@@ -59,7 +60,19 @@ function hardwareTable() {
   return t;
 }
 
-const blocks = { POPULAR: popular(), MODELS: modelsTable(), HARDWARE: hardwareTable() };
+// ---- our own tests of picture, voice and music tools ----
+function testsTable() {
+  const catalog = read("data/ai_catalog.json"), names = Object.fromEntries(catalog.tools.map((t) => [t.id, t.name]));
+  const peak = (b, k) => { const v = b.runs.map((r) => r[k]).filter(Boolean); return v.length ? `${(Math.max(...v) / 1024).toFixed(1)} GB` : "–"; };
+  let t = "| Tool | Setup | What it made | Time | Graphics memory | RAM |\n|---|---|---|--:|--:|--:|\n";
+  for (const b of read("data/benchmarks.json").records) {
+    const s = b.ok && warmSeconds(b), n = (x) => (x >= 10 ? Math.round(x) : x.toFixed(1));
+    t += `| ${names[b.tool] || b.tool} | ${b.setup} | ${b.makes} | ${s ? (n(s[0]) === n(s[1]) ? n(s[0]) : `${n(s[0])} to ${n(s[1])}`) + " s" : "failed"} | ${peak(b, "peak_vram_mib")} | ${peak(b, "peak_ram_mib")} |\n`;
+  }
+  return t + "\n<sub>All on one laptop: RTX 4080 Laptop (12 GB), 32 GB RAM, Windows 11. Times leave out the first run after opening the app, which is slower. \"Told to leave N GB free\" limits our card's memory; it is not a test of a smaller card, which would also be slower. In the picture and music tests with the graphics card switched off, other programs were using the processor for part of the time, so treat those times as rough.</sub>\n";
+}
+
+const blocks = { TESTS: testsTable(), POPULAR: popular(), MODELS: modelsTable(), HARDWARE: hardwareTable() };
 const path = new URL("README.md", root);
 let readme = readFileSync(path, "utf8").replace(/\r\n/g, "\n");
 for (const [k, v] of Object.entries(blocks)) {

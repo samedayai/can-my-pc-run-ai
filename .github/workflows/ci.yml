@@ -29,6 +29,8 @@ jobs:
           node bin/cli.js --gpu rtx-3060-12 --ram 32 --ram-type ddr4
           node bin/cli.js --mac m2 --memory 16 --json > /dev/null
           node bin/cli.js --cpu --ram 16 --use coding --context long > /dev/null
+          node bin/cli.js --gpu rtx-4060 --ram 32 --make pictures
+          node bin/cli.js --mac m2 --memory 16 --make music --json > /dev/null
       - name: README tables are up to date
         if: matrix.node == 22
         run: |

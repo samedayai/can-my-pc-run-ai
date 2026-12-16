@@ -1,0 +1,492 @@
+{
+ "_readme": "Standard tool catalogue, checked by src/tools/catalog.py. A category shows on the site only when its status is live and it has a checked tool. Unknown values are null, never guessed. Chat models live in models.json.",
+ "categories": [
+  {
+   "id": "chat",
+   "label": "Chat",
+   "engine": "models",
+   "status": "live"
+  },
+  {
+   "id": "pictures",
+   "label": "Pictures",
+   "engine": "rules",
+   "status": "live",
+   "question": "Can it make pictures?"
+  },
+  {
+   "id": "voice",
+   "label": "Voice",
+   "engine": "rules",
+   "status": "live",
+   "question": "Can it read text aloud?"
+  },
+  {
+   "id": "music",
+   "label": "Music",
+   "engine": "rules",
+   "status": "live",
+   "question": "Can it make songs?"
+  },
+  {
+   "id": "video",
+   "label": "Video",
+   "engine": "rules",
+   "status": "planned"
+  },
+  {
+   "id": "coding",
+   "label": "Coding",
+   "engine": "rules",
+   "status": "planned"
+  },
+  {
+   "id": "speech-to-text",
+   "label": "Speech to text",
+   "engine": "rules",
+   "status": "planned"
+  },
+  {
+   "id": "agents",
+   "label": "AI agents",
+   "engine": "rules",
+   "status": "planned"
+  },
+  {
+   "id": "image-enhance",
+   "label": "Picture enhancing",
+   "engine": "rules",
+   "status": "planned"
+  },
+  {
+   "id": "3d",
+   "label": "3D models",
+   "engine": "rules",
+   "status": "planned"
+  }
+ ],
+ "tools": [
+  {
+   "id": "flux-2-klein-4b",
+   "name": "FLUX.2 klein 4B",
+   "version": "FLUX.2 klein 4B, the fast (distilled) version",
+   "category": "pictures",
+   "developer": "Black Forest Labs",
+   "what": "Type what you want to see and it makes the picture. It can also change a picture you give it.",
+   "repository": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B",
+   "download_source": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B",
+   "licence": "Apache 2.0",
+   "licence_short": "Free, Apache 2.0",
+   "commercial_use": "Yes. The maker says this 4B version is open for commercial use. The bigger 9B version is not.",
+   "download_gb": 14.7,
+   "download_note": "Plus at least 4.85 GB for the ComfyUI app. This is the total the app shows for the standard files.",
+   "vram_min_gb": "About 13 GB says the maker. 8.4 GB says ComfyUI, the app that runs it.",
+   "vram_recommended_gb": null,
+   "ram_gb": null,
+   "cpu_only": "ComfyUI can run without a graphics card, but says it is slower.",
+   "operating_systems": "Windows 10 or later, macOS on Apple chips, Linux (through ComfyUI)",
+   "hardware": "NVIDIA, AMD, Intel Arc and Apple chips are supported by ComfyUI. We tested NVIDIA only.",
+   "quantisation": "A smaller fp8 picture file (4.07 GB) and a smaller text file (3.85 GB). We tested with both.",
+   "offloading": "Yes. ComfyUI moves parts between graphics memory and normal RAM by itself.",
+   "difficulty": "Easy to medium",
+   "difficulty_note": "A normal app to install, then one big download inside it.",
+   "dependencies": "The free ComfyUI app",
+   "limitations": [
+    "Writing inside pictures often comes out wrong. The maker says so too.",
+    "The maker says it isn't meant to give facts, so don't trust charts or diagrams it draws."
+   ],
+   "checked": "2026-12-16",
+   "sources": [
+    [
+     "Maker's model page",
+     "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B"
+    ],
+    [
+     "ComfyUI's guide to this model",
+     "https://docs.comfy.org/tutorials/flux/flux-2-klein"
+    ],
+    [
+     "ComfyUI system requirements",
+     "https://docs.comfy.org/installation/system_requirements"
+    ]
+   ],
+   "steps": [
+    "Install the free ComfyUI app and open it.",
+    "Open the templates and search for \"FLUX.2 Klein 4B: Text to Image\".",
+    "Say yes when it offers to download the files.",
+    "Switch on the purple Distilled box. It's the faster version we tested, and it's off at first.",
+    "Type what you want to see, then press Run."
+   ],
+   "start": [
+    "Get ComfyUI",
+    "https://www.comfy.org/download"
+   ],
+   "tested_why": "We ran it on this graphics card. After the first one, each picture takes only a few seconds.",
+   "test_note": "The memory-limit tests used the same laptop with the app told to leave part of the card free. They show it copes with less memory. A real smaller card is also a slower card, so don't read the times as its speed.",
+   "rules": [
+    {
+     "if": {
+      "type": [
+       "cpu"
+      ]
+     },
+     "verdict": "no",
+     "basis": "estimate",
+     "why": "It can work, but it is very slow. With the graphics card switched off, our laptop took over six minutes for each picture and used almost 15 GB of normal RAM."
+    },
+    {
+     "if": {
+      "type": [
+       "gpu"
+      ],
+      "ram_under": 16
+     },
+     "verdict": "no",
+     "basis": "estimate",
+     "why": "Our test used about 10 GB of normal RAM as well as the graphics card, which is more than this computer has."
+    },
+    {
+     "if": {
+      "id": [
+       "gtx-1660",
+       "gtx-1650"
+      ]
+     },
+     "verdict": "unknown",
+     "basis": "unknown",
+     "why": "Your card is older than the ones these apps are mainly built for now, and we haven't tested one like it. We won't guess."
+    },
+    {
+     "if": {
+      "vendor": [
+       "nvidia"
+      ],
+      "vram_min": 13
+     },
+     "verdict": "likely",
+     "basis": "maker",
+     "why": "Your card has the 13 GB of memory the maker asks for."
+    },
+    {
+     "if": {
+      "vendor": [
+       "nvidia"
+      ],
+      "vram_min": 10
+     },
+     "verdict": "likely",
+     "basis": "maker",
+     "why": "The maker asks for about 13 GB, but ComfyUI, the app that runs it, lists 8.4 GB. It also ran on our 12 GB laptop card."
+    },
+    {
+     "if": {
+      "vendor": [
+       "nvidia"
+      ],
+      "vram_min": 8
+     },
+     "verdict": "likely",
+     "basis": "estimate",
+     "why": "Your card is just under the 8.4 GB that ComfyUI lists. With our card limited, it made pictures using under 7 GB, so it should fit if you close other apps."
+    },
+    {
+     "if": {
+      "vendor": [
+       "nvidia"
+      ],
+      "vram_min": 6
+     },
+     "verdict": "maybe",
+     "basis": "estimate",
+     "why": "With our own card limited, it still made pictures using under 5 GB. Your card has little room to spare and is slower than ours, so expect to wait longer."
+    },
+    {
+     "if": {
+      "vendor": [
+       "nvidia"
+      ]
+     },
+     "verdict": "unknown",
+     "basis": "unknown",
+     "why": "The least graphics memory we saw it use was about 4.5 GB, a little more than your card has. The app can move work to normal RAM, but we haven't tested it that low."
+    },
+    {
+     "if": {
+      "vendor": [
+       "amd",
+       "intel"
+      ],
+      "vram_min": 10
+     },
+     "verdict": "maybe",
+     "basis": "estimate",
+     "why": "ComfyUI supports cards like yours and the memory looks big enough. We've only tested NVIDIA cards, so we can't promise it."
+    },
+    {
+     "if": {
+      "vendor": [
+       "amd",
+       "intel"
+      ]
+     },
+     "verdict": "unknown",
+     "basis": "unknown",
+     "why": "ComfyUI supports cards like yours, but we don't have good numbers for this much memory."
+    },
+    {
+     "if": {
+      "type": [
+       "mac"
+      ],
+      "ram_min": 24
+     },
+     "verdict": "maybe",
+     "basis": "estimate",
+     "why": "ComfyUI runs on Apple chips and your Mac has plenty of memory. We haven't tested a Mac yet."
+    },
+    {
+     "if": {
+      "type": [
+       "mac"
+      ],
+      "ram_min": 16
+     },
+     "verdict": "unknown",
+     "basis": "unknown",
+     "why": "ComfyUI runs on Apple chips, but we don't know if it copes with this much memory."
+    },
+    {
+     "if": {
+      "type": [
+       "mac"
+      ]
+     },
+     "verdict": "no",
+     "basis": "estimate",
+     "why": "The files alone are bigger than this Mac's memory."
+    }
+   ]
+  },
+  {
+   "id": "kokoro-82m",
+   "name": "Kokoro",
+   "version": "v1.0 (27 January 2025)",
+   "category": "voice",
+   "developer": "hexgrad",
+   "what": "Type some words and it reads them out in a natural voice. It runs inside your web browser.",
+   "repository": "https://github.com/hexgrad/kokoro",
+   "download_source": "https://huggingface.co/hexgrad/Kokoro-82M",
+   "licence": "Apache 2.0",
+   "licence_short": "Free, Apache 2.0",
+   "commercial_use": "Yes. The maker says it is used in commercial products.",
+   "download_gb": "92 MB or 326 MB",
+   "download_note": "Your browser gets it by itself. 92 MB without a graphics card, 326 MB with one.",
+   "vram_min_gb": "None needed",
+   "vram_recommended_gb": null,
+   "ram_gb": null,
+   "cpu_only": "Yes. We tested it that way.",
+   "operating_systems": "Any computer with an up-to-date browser",
+   "hardware": "Any recent processor. It uses a graphics card when your browser allows it.",
+   "quantisation": "The small 92 MB version is used when there is no graphics card.",
+   "offloading": null,
+   "difficulty": "Very easy",
+   "difficulty_note": "Open a web page. There is nothing to install.",
+   "dependencies": "None",
+   "limitations": [
+    "It can't copy your own voice. You pick from a list.",
+    "The browser page we tested offers English voices only.",
+    "The maker warns about fake Kokoro websites. Use the link above."
+   ],
+   "checked": "2026-12-16",
+   "sources": [
+    [
+     "Maker's model page",
+     "https://huggingface.co/hexgrad/Kokoro-82M"
+    ],
+    [
+     "Maker's code",
+     "https://github.com/hexgrad/kokoro"
+    ],
+    [
+     "The browser page we tested",
+     "https://huggingface.co/spaces/webml-community/kokoro-webgpu"
+    ]
+   ],
+   "steps": [
+    "Open the Kokoro page in Chrome or Edge.",
+    "Wait for the circle to fill. The first visit is the slowest.",
+    "Type or paste a few sentences and pick a voice.",
+    "Press Generate, then play or save the clip."
+   ],
+   "start": [
+    "Open Kokoro in your browser",
+    "https://huggingface.co/spaces/webml-community/kokoro-webgpu"
+   ],
+   "tested_why": "We ran it on this laptop with the graphics card switched off, so even the slower way works.",
+   "test_note": "We ran this test on the processor only. We haven't timed it with a graphics card, and we didn't record how much memory it used.",
+   "rules": [
+    {
+     "if": {
+      "ram_under": 16
+     },
+     "verdict": "likely",
+     "basis": "estimate",
+     "why": "It is tiny and doesn't need a graphics card. We haven't tried it on a computer with this little RAM."
+    },
+    {
+     "if": {},
+     "verdict": "likely",
+     "basis": "estimate",
+     "why": "It is tiny and doesn't need a graphics card. It made speech on our laptop's processor alone. An older processor will be slower."
+    }
+   ]
+  },
+  {
+   "id": "ace-step-1-5",
+   "name": "ACE-Step 1.5",
+   "version": "1.5 turbo",
+   "category": "music",
+   "developer": "ACE Studio and StepFun",
+   "what": "Give it a style and some lyrics and it makes a whole song, with singing.",
+   "repository": "https://github.com/ace-step/ACE-Step-1.5",
+   "download_source": "https://huggingface.co/Comfy-Org/ace_step_1.5_ComfyUI_files",
+   "licence": "MIT",
+   "licence_short": "Free, MIT licence",
+   "commercial_use": "The licence allows it. The maker warns that a song can end up too close to an existing one, and asks you to check.",
+   "download_gb": 10,
+   "download_note": "One file. Plus at least 4.85 GB for the ComfyUI app.",
+   "vram_min_gb": "Under 4 GB in its lightest setup, says the maker",
+   "vram_recommended_gb": "8 GB or more for the version with its song planner, going by the maker's table",
+   "ram_gb": null,
+   "cpu_only": "The maker lists it as supported.",
+   "operating_systems": "Windows, macOS on Apple chips, Linux",
+   "hardware": "The maker recommends NVIDIA and also lists AMD, Intel and Apple chips. We tested NVIDIA only.",
+   "quantisation": "The maker's own app can use a smaller INT8 version on cards with 6 GB or less.",
+   "offloading": "Yes, in both ComfyUI and the maker's own app.",
+   "difficulty": "Easy to medium",
+   "difficulty_note": "A normal app to install, then one big download inside it.",
+   "dependencies": "The free ComfyUI app, or the maker's own app",
+   "limitations": [
+    "Some words come out unclear, so make a few and keep the best one.",
+    "The maker warns that songs can sound too close to existing music.",
+    "The maker warns about fake ACE-Step websites. Use the links here."
+   ],
+   "checked": "2026-12-16",
+   "sources": [
+    [
+     "Maker's page",
+     "https://github.com/ace-step/ACE-Step-1.5"
+    ],
+    [
+     "ComfyUI's guide to this model",
+     "https://docs.comfy.org/tutorials/audio/ace-step/ace-step-v1-5"
+    ],
+    [
+     "The file we used",
+     "https://huggingface.co/Comfy-Org/ace_step_1.5_ComfyUI_files"
+    ]
+   ],
+   "steps": [
+    "Install the free ComfyUI app and open it.",
+    "Open the templates and search for \"ACE-Step 1.5 Music Generation AIO\".",
+    "Say yes when it offers to download the file.",
+    "Type a style, then your lyrics with [Verse] and [Chorus] above each part.",
+    "Press Run, listen, and run it again for a different version."
+   ],
+   "start": [
+    "Get ComfyUI",
+    "https://www.comfy.org/download"
+   ],
+   "tested_why": "We ran it on this graphics card. After the first one, a short song takes only a few seconds.",
+   "test_note": "The memory-limit tests used the same laptop with the app told to leave part of the card free. They show it copes with less memory. A real smaller card is also a slower card, so don't read the times as its speed.",
+   "rules": [
+    {
+     "if": {
+      "type": [
+       "cpu"
+      ]
+     },
+     "verdict": "no",
+     "basis": "estimate",
+     "why": "It can work, but it is very slow. With the graphics card switched off, our laptop took about six minutes for a 42-second song and used about 24 GB of normal RAM."
+    },
+    {
+     "if": {
+      "type": [
+       "gpu"
+      ],
+      "ram_under": 16
+     },
+     "verdict": "no",
+     "basis": "estimate",
+     "why": "Our test used about 12 GB of normal RAM as well as the graphics card, which is more than this computer has."
+    },
+    {
+     "if": {
+      "id": [
+       "gtx-1660",
+       "gtx-1650"
+      ]
+     },
+     "verdict": "unknown",
+     "basis": "unknown",
+     "why": "Your card is older than the ones these apps are mainly built for now, and we haven't tested one like it. We won't guess."
+    },
+    {
+     "if": {
+      "vendor": [
+       "nvidia"
+      ],
+      "vram_min": 8
+     },
+     "verdict": "likely",
+     "basis": "maker",
+     "why": "Your card has the 8 GB of memory the maker lists for the version with its song planner."
+    },
+    {
+     "if": {
+      "vendor": [
+       "nvidia"
+      ]
+     },
+     "verdict": "maybe",
+     "basis": "maker",
+     "why": "The maker lists a lighter setup for cards with 6 GB or less. It's in the maker's own app, not ComfyUI, and it leaves out the part that plans the song. In ComfyUI with our card limited to about 4 GB, a song took about 36 seconds instead of 4."
+    },
+    {
+     "if": {
+      "vendor": [
+       "amd",
+       "intel"
+      ],
+      "vram_min": 8
+     },
+     "verdict": "maybe",
+     "basis": "maker",
+     "why": "The maker lists cards like yours as supported. We've only tested NVIDIA cards, so we can't promise it."
+    },
+    {
+     "if": {
+      "type": [
+       "mac"
+      ],
+      "ram_min": 16
+     },
+     "verdict": "maybe",
+     "basis": "maker",
+     "why": "The maker has a version for Macs with Apple chips. It doesn't say how much memory a Mac needs, and we haven't tested one."
+    },
+    {
+     "if": {
+      "type": [
+       "mac"
+      ]
+     },
+     "verdict": "unknown",
+     "basis": "unknown",
+     "why": "The maker has a version for Macs with Apple chips, but doesn't say if this much memory is enough."
+    }
+   ]
+  }
+ ]
+}

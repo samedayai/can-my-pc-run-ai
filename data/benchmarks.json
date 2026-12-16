@@ -1,0 +1,881 @@
+{
+ "_readme": "Test records. Every record is something that was really run. 'evidence' is tested (by us), maker or community; estimates are not allowed here. Unknown values are null. Times are seconds. 'first': true is the first run after the app opens.",
+ "records": [
+  {
+   "id": "flux-2-klein-4b-full-2026-12-16",
+   "tool": "flux-2-klein-4b",
+   "evidence": "tested",
+   "ok": true,
+   "headline": true,
+   "limited": false,
+   "setup": "Whole card free",
+   "makes": "One picture",
+   "settings_h": "1344 x 768 pixels, 4 steps, ComfyUI",
+   "conditions_note": "",
+   "note": "",
+   "date": "2026-12-16 15:03",
+   "hardware": {
+    "type": "gpu",
+    "id": "rtx-4080-laptop",
+    "label": "RTX 4080 Laptop (12 GB)",
+    "gpu": "NVIDIA GeForce RTX 4080 Laptop GPU",
+    "vram_mib": 12282,
+    "cpu": "Intel Core i7-14650HX",
+    "ram_gb": 32
+   },
+   "os": "Windows-11-10.0.26300-SP0",
+   "driver": "621.24",
+   "software": {
+    "app": "ComfyUI portable",
+    "comfyui": "0.46.0",
+    "pytorch": "2.14.1+cu130",
+    "flags": []
+   },
+   "model_files": {
+    "picture": "flux-2-klein-4b-fp8 (4.07 GB)",
+    "text": "qwen_3_4b_fp4_flux2 (3.85 GB)"
+   },
+   "quantisation": "fp8",
+   "settings": {
+    "width": 1344,
+    "height": 768,
+    "steps": 4
+   },
+   "app_start_s": 10.6,
+   "graphics_memory_already_used_mib": 1308,
+   "runs": [
+    {
+     "seed": 900,
+     "first": true,
+     "status": "success",
+     "seconds": 8.47,
+     "peak_vram_mib": 8810,
+     "peak_ram_mib": 10368
+    },
+    {
+     "seed": 901,
+     "first": false,
+     "status": "success",
+     "seconds": 3.43,
+     "peak_vram_mib": 9290,
+     "peak_ram_mib": 10370
+    },
+    {
+     "seed": 902,
+     "first": false,
+     "status": "success",
+     "seconds": 3.41,
+     "peak_vram_mib": 9448,
+     "peak_ram_mib": 10372
+    },
+    {
+     "seed": 903,
+     "first": false,
+     "status": "success",
+     "seconds": 3.63,
+     "peak_vram_mib": 9750,
+     "peak_ram_mib": 10374
+    },
+    {
+     "seed": 904,
+     "first": false,
+     "status": "success",
+     "seconds": 3.54,
+     "peak_vram_mib": 10005,
+     "peak_ram_mib": 10358
+    }
+   ],
+   "by": "Same Day AI"
+  },
+  {
+   "id": "ace-step-1-5-full-2026-12-16",
+   "tool": "ace-step-1-5",
+   "evidence": "tested",
+   "ok": true,
+   "headline": true,
+   "limited": false,
+   "setup": "Whole card free",
+   "makes": "A 42-second song",
+   "settings_h": "42 seconds long, 8 steps, ComfyUI",
+   "conditions_note": "",
+   "note": "",
+   "date": "2026-12-16 15:06",
+   "hardware": {
+    "type": "gpu",
+    "id": "rtx-4080-laptop",
+    "label": "RTX 4080 Laptop (12 GB)",
+    "gpu": "NVIDIA GeForce RTX 4080 Laptop GPU",
+    "vram_mib": 12282,
+    "cpu": "Intel Core i7-14650HX",
+    "ram_gb": 32
+   },
+   "os": "Windows-11-10.0.26300-SP0",
+   "driver": "621.24",
+   "software": {
+    "app": "ComfyUI portable",
+    "comfyui": "0.46.0",
+    "pytorch": "2.14.1+cu130",
+    "flags": []
+   },
+   "model_files": {
+    "all in one": "ace_step_1.5_turbo_aio (10 GB)"
+   },
+   "quantisation": "as supplied",
+   "settings": {
+    "seconds_of_audio": 42,
+    "steps": 8
+   },
+   "app_start_s": 6.2,
+   "graphics_memory_already_used_mib": 1301,
+   "runs": [
+    {
+     "seed": 900,
+     "first": true,
+     "status": "success",
+     "seconds": 11.82,
+     "peak_vram_mib": 9575,
+     "peak_ram_mib": 12017
+    },
+    {
+     "seed": 901,
+     "first": false,
+     "status": "success",
+     "seconds": 4.05,
+     "peak_vram_mib": 9583,
+     "peak_ram_mib": 12300
+    },
+    {
+     "seed": 902,
+     "first": false,
+     "status": "success",
+     "seconds": 4.03,
+     "peak_vram_mib": 9615,
+     "peak_ram_mib": 12304
+    },
+    {
+     "seed": 903,
+     "first": false,
+     "status": "success",
+     "seconds": 4.03,
+     "peak_vram_mib": 9590,
+     "peak_ram_mib": 12308
+    },
+    {
+     "seed": 904,
+     "first": false,
+     "status": "success",
+     "seconds": 4.02,
+     "peak_vram_mib": 9586,
+     "peak_ram_mib": 12310
+    }
+   ],
+   "by": "Same Day AI"
+  },
+  {
+   "id": "flux-2-klein-4b-r4-2026-12-16",
+   "tool": "flux-2-klein-4b",
+   "evidence": "tested",
+   "ok": true,
+   "headline": false,
+   "limited": true,
+   "setup": "Told to leave 4 GB of the card free",
+   "makes": "One picture",
+   "settings_h": "1344 x 768 pixels, 4 steps, ComfyUI",
+   "conditions_note": "",
+   "note": "",
+   "date": "2026-12-16 15:14",
+   "hardware": {
+    "type": "gpu",
+    "id": "rtx-4080-laptop",
+    "label": "RTX 4080 Laptop (12 GB)",
+    "gpu": "NVIDIA GeForce RTX 4080 Laptop GPU",
+    "vram_mib": 12282,
+    "cpu": "Intel Core i7-14650HX",
+    "ram_gb": 32
+   },
+   "os": "Windows-11-10.0.26300-SP0",
+   "driver": "621.24",
+   "software": {
+    "app": "ComfyUI portable",
+    "comfyui": "0.46.0",
+    "pytorch": "2.14.1+cu130",
+    "flags": [
+     "--reserve-vram",
+     "4"
+    ]
+   },
+   "model_files": {
+    "picture": "flux-2-klein-4b-fp8 (4.07 GB)",
+    "text": "qwen_3_4b_fp4_flux2 (3.85 GB)"
+   },
+   "quantisation": "fp8",
+   "settings": {
+    "width": 1344,
+    "height": 768,
+    "steps": 4
+   },
+   "app_start_s": 6.4,
+   "graphics_memory_already_used_mib": 1290,
+   "runs": [
+    {
+     "seed": 900,
+     "first": true,
+     "status": "success",
+     "seconds": 7.77,
+     "peak_vram_mib": 8511,
+     "peak_ram_mib": 10366
+    },
+    {
+     "seed": 901,
+     "first": false,
+     "status": "success",
+     "seconds": 2.79,
+     "peak_vram_mib": 8615,
+     "peak_ram_mib": 10353
+    },
+    {
+     "seed": 902,
+     "first": false,
+     "status": "success",
+     "seconds": 2.8,
+     "peak_vram_mib": 8615,
+     "peak_ram_mib": 10354
+    },
+    {
+     "seed": 903,
+     "first": false,
+     "status": "success",
+     "seconds": 2.82,
+     "peak_vram_mib": 8615,
+     "peak_ram_mib": 10356
+    },
+    {
+     "seed": 904,
+     "first": false,
+     "status": "success",
+     "seconds": 2.84,
+     "peak_vram_mib": 8615,
+     "peak_ram_mib": 10358
+    }
+   ],
+   "by": "Same Day AI"
+  },
+  {
+   "id": "ace-step-1-5-r4-2026-12-16",
+   "tool": "ace-step-1-5",
+   "evidence": "tested",
+   "ok": true,
+   "headline": false,
+   "limited": true,
+   "setup": "Told to leave 4 GB of the card free",
+   "makes": "A 42-second song",
+   "settings_h": "42 seconds long, 8 steps, ComfyUI",
+   "conditions_note": "",
+   "note": "",
+   "date": "2026-12-16 15:15",
+   "hardware": {
+    "type": "gpu",
+    "id": "rtx-4080-laptop",
+    "label": "RTX 4080 Laptop (12 GB)",
+    "gpu": "NVIDIA GeForce RTX 4080 Laptop GPU",
+    "vram_mib": 12282,
+    "cpu": "Intel Core i7-14650HX",
+    "ram_gb": 32
+   },
+   "os": "Windows-11-10.0.26300-SP0",
+   "driver": "621.24",
+   "software": {
+    "app": "ComfyUI portable",
+    "comfyui": "0.46.0",
+    "pytorch": "2.14.1+cu130",
+    "flags": [
+     "--reserve-vram",
+     "4"
+    ]
+   },
+   "model_files": {
+    "all in one": "ace_step_1.5_turbo_aio (10 GB)"
+   },
+   "quantisation": "as supplied",
+   "settings": {
+    "seconds_of_audio": 42,
+    "steps": 8
+   },
+   "app_start_s": 6.2,
+   "graphics_memory_already_used_mib": 1289,
+   "runs": [
+    {
+     "seed": 900,
+     "first": true,
+     "status": "success",
+     "seconds": 9.39,
+     "peak_vram_mib": 8295,
+     "peak_ram_mib": 12018
+    },
+    {
+     "seed": 901,
+     "first": false,
+     "status": "success",
+     "seconds": 5.05,
+     "peak_vram_mib": 8335,
+     "peak_ram_mib": 12302
+    },
+    {
+     "seed": 902,
+     "first": false,
+     "status": "success",
+     "seconds": 5.03,
+     "peak_vram_mib": 8335,
+     "peak_ram_mib": 12306
+    },
+    {
+     "seed": 903,
+     "first": false,
+     "status": "success",
+     "seconds": 5.04,
+     "peak_vram_mib": 8335,
+     "peak_ram_mib": 12308
+    },
+    {
+     "seed": 904,
+     "first": false,
+     "status": "success",
+     "seconds": 5.06,
+     "peak_vram_mib": 8335,
+     "peak_ram_mib": 12308
+    }
+   ],
+   "by": "Same Day AI"
+  },
+  {
+   "id": "flux-2-klein-4b-r6-2026-12-16",
+   "tool": "flux-2-klein-4b",
+   "evidence": "tested",
+   "ok": true,
+   "headline": false,
+   "limited": true,
+   "setup": "Told to leave 6 GB of the card free",
+   "makes": "One picture",
+   "settings_h": "1344 x 768 pixels, 4 steps, ComfyUI",
+   "conditions_note": "",
+   "note": "",
+   "date": "2026-12-16 15:12",
+   "hardware": {
+    "type": "gpu",
+    "id": "rtx-4080-laptop",
+    "label": "RTX 4080 Laptop (12 GB)",
+    "gpu": "NVIDIA GeForce RTX 4080 Laptop GPU",
+    "vram_mib": 12282,
+    "cpu": "Intel Core i7-14650HX",
+    "ram_gb": 32
+   },
+   "os": "Windows-11-10.0.26300-SP0",
+   "driver": "621.24",
+   "software": {
+    "app": "ComfyUI portable",
+    "comfyui": "0.46.0",
+    "pytorch": "2.14.1+cu130",
+    "flags": [
+     "--reserve-vram",
+     "6"
+    ]
+   },
+   "model_files": {
+    "picture": "flux-2-klein-4b-fp8 (4.07 GB)",
+    "text": "qwen_3_4b_fp4_flux2 (3.85 GB)"
+   },
+   "quantisation": "fp8",
+   "settings": {
+    "width": 1344,
+    "height": 768,
+    "steps": 4
+   },
+   "app_start_s": 6.4,
+   "graphics_memory_already_used_mib": 1290,
+   "runs": [
+    {
+     "seed": 900,
+     "first": true,
+     "status": "success",
+     "seconds": 8.15,
+     "peak_vram_mib": 6591,
+     "peak_ram_mib": 10351
+    },
+    {
+     "seed": 901,
+     "first": false,
+     "status": "success",
+     "seconds": 3.0,
+     "peak_vram_mib": 6663,
+     "peak_ram_mib": 10370
+    },
+    {
+     "seed": 902,
+     "first": false,
+     "status": "success",
+     "seconds": 3.0,
+     "peak_vram_mib": 6663,
+     "peak_ram_mib": 10357
+    },
+    {
+     "seed": 903,
+     "first": false,
+     "status": "success",
+     "seconds": 3.02,
+     "peak_vram_mib": 6663,
+     "peak_ram_mib": 10359
+    },
+    {
+     "seed": 904,
+     "first": false,
+     "status": "success",
+     "seconds": 3.02,
+     "peak_vram_mib": 6663,
+     "peak_ram_mib": 10377
+    }
+   ],
+   "by": "Same Day AI"
+  },
+  {
+   "id": "ace-step-1-5-r6-2026-12-16",
+   "tool": "ace-step-1-5",
+   "evidence": "tested",
+   "ok": true,
+   "headline": false,
+   "limited": true,
+   "setup": "Told to leave 6 GB of the card free",
+   "makes": "A 42-second song",
+   "settings_h": "42 seconds long, 8 steps, ComfyUI",
+   "conditions_note": "",
+   "note": "",
+   "date": "2026-12-16 15:13",
+   "hardware": {
+    "type": "gpu",
+    "id": "rtx-4080-laptop",
+    "label": "RTX 4080 Laptop (12 GB)",
+    "gpu": "NVIDIA GeForce RTX 4080 Laptop GPU",
+    "vram_mib": 12282,
+    "cpu": "Intel Core i7-14650HX",
+    "ram_gb": 32
+   },
+   "os": "Windows-11-10.0.26300-SP0",
+   "driver": "621.24",
+   "software": {
+    "app": "ComfyUI portable",
+    "comfyui": "0.46.0",
+    "pytorch": "2.14.1+cu130",
+    "flags": [
+     "--reserve-vram",
+     "6"
+    ]
+   },
+   "model_files": {
+    "all in one": "ace_step_1.5_turbo_aio (10 GB)"
+   },
+   "quantisation": "as supplied",
+   "settings": {
+    "seconds_of_audio": 42,
+    "steps": 8
+   },
+   "app_start_s": 6.2,
+   "graphics_memory_already_used_mib": 1290,
+   "runs": [
+    {
+     "seed": 900,
+     "first": true,
+     "status": "success",
+     "seconds": 10.79,
+     "peak_vram_mib": 6247,
+     "peak_ram_mib": 12017
+    },
+    {
+     "seed": 901,
+     "first": false,
+     "status": "success",
+     "seconds": 5.16,
+     "peak_vram_mib": 6255,
+     "peak_ram_mib": 12315
+    },
+    {
+     "seed": 902,
+     "first": false,
+     "status": "success",
+     "seconds": 5.21,
+     "peak_vram_mib": 6255,
+     "peak_ram_mib": 12321
+    },
+    {
+     "seed": 903,
+     "first": false,
+     "status": "success",
+     "seconds": 5.32,
+     "peak_vram_mib": 6255,
+     "peak_ram_mib": 12322
+    },
+    {
+     "seed": 904,
+     "first": false,
+     "status": "success",
+     "seconds": 5.32,
+     "peak_vram_mib": 6255,
+     "peak_ram_mib": 12322
+    }
+   ],
+   "by": "Same Day AI"
+  },
+  {
+   "id": "flux-2-klein-4b-r8-2026-12-16",
+   "tool": "flux-2-klein-4b",
+   "evidence": "tested",
+   "ok": true,
+   "headline": false,
+   "limited": true,
+   "setup": "Told to leave 8 GB of the card free",
+   "makes": "One picture",
+   "settings_h": "1344 x 768 pixels, 4 steps, ComfyUI",
+   "conditions_note": "",
+   "note": "",
+   "date": "2026-12-16 14:30",
+   "hardware": {
+    "type": "gpu",
+    "id": "rtx-4080-laptop",
+    "label": "RTX 4080 Laptop (12 GB)",
+    "gpu": "NVIDIA GeForce RTX 4080 Laptop GPU",
+    "vram_mib": 12282,
+    "cpu": "Intel Core i7-14650HX",
+    "ram_gb": 32
+   },
+   "os": "Windows-11-10.0.26300-SP0",
+   "driver": "621.24",
+   "software": {
+    "app": "ComfyUI portable",
+    "comfyui": "0.46.0",
+    "pytorch": "2.14.1+cu130",
+    "flags": [
+     "--reserve-vram",
+     "8"
+    ]
+   },
+   "model_files": {
+    "picture": "flux-2-klein-4b-fp8 (4.07 GB)",
+    "text": "qwen_3_4b_fp4_flux2 (3.85 GB)"
+   },
+   "quantisation": "fp8",
+   "settings": {
+    "width": 1344,
+    "height": 768,
+    "steps": 4
+   },
+   "app_start_s": 8.4,
+   "graphics_memory_already_used_mib": 1234,
+   "runs": [
+    {
+     "seed": 900,
+     "first": true,
+     "status": "success",
+     "seconds": 8.39,
+     "peak_vram_mib": 4642,
+     "peak_ram_mib": 10432
+    },
+    {
+     "seed": 901,
+     "first": false,
+     "status": "success",
+     "seconds": 3.23,
+     "peak_vram_mib": 4678,
+     "peak_ram_mib": 10420
+    },
+    {
+     "seed": 902,
+     "first": false,
+     "status": "success",
+     "seconds": 3.25,
+     "peak_vram_mib": 4682,
+     "peak_ram_mib": 10438
+    },
+    {
+     "seed": 903,
+     "first": false,
+     "status": "success",
+     "seconds": 3.56,
+     "peak_vram_mib": 4790,
+     "peak_ram_mib": 10425
+    },
+    {
+     "seed": 904,
+     "first": false,
+     "status": "success",
+     "seconds": 3.57,
+     "peak_vram_mib": 4805,
+     "peak_ram_mib": 10440
+    }
+   ],
+   "by": "Same Day AI"
+  },
+  {
+   "id": "ace-step-1-5-r8-2026-12-16",
+   "tool": "ace-step-1-5",
+   "evidence": "tested",
+   "ok": true,
+   "headline": false,
+   "limited": true,
+   "setup": "Told to leave 8 GB of the card free",
+   "makes": "A 42-second song",
+   "settings_h": "42 seconds long, 8 steps, ComfyUI",
+   "conditions_note": "",
+   "note": "",
+   "date": "2026-12-16 15:09",
+   "hardware": {
+    "type": "gpu",
+    "id": "rtx-4080-laptop",
+    "label": "RTX 4080 Laptop (12 GB)",
+    "gpu": "NVIDIA GeForce RTX 4080 Laptop GPU",
+    "vram_mib": 12282,
+    "cpu": "Intel Core i7-14650HX",
+    "ram_gb": 32
+   },
+   "os": "Windows-11-10.0.26300-SP0",
+   "driver": "621.24",
+   "software": {
+    "app": "ComfyUI portable",
+    "comfyui": "0.46.0",
+    "pytorch": "2.14.1+cu130",
+    "flags": [
+     "--reserve-vram",
+     "8"
+    ]
+   },
+   "model_files": {
+    "all in one": "ace_step_1.5_turbo_aio (10 GB)"
+   },
+   "quantisation": "as supplied",
+   "settings": {
+    "seconds_of_audio": 42,
+    "steps": 8
+   },
+   "app_start_s": 13.7,
+   "graphics_memory_already_used_mib": 1334,
+   "runs": [
+    {
+     "seed": 900,
+     "first": true,
+     "status": "success",
+     "seconds": 43.41,
+     "peak_vram_mib": 4183,
+     "peak_ram_mib": 12144
+    },
+    {
+     "seed": 901,
+     "first": false,
+     "status": "success",
+     "seconds": 35.65,
+     "peak_vram_mib": 4203,
+     "peak_ram_mib": 12425
+    },
+    {
+     "seed": 902,
+     "first": false,
+     "status": "success",
+     "seconds": 35.77,
+     "peak_vram_mib": 4222,
+     "peak_ram_mib": 12427
+    },
+    {
+     "seed": 903,
+     "first": false,
+     "status": "success",
+     "seconds": 35.65,
+     "peak_vram_mib": 4203,
+     "peak_ram_mib": 12427
+    },
+    {
+     "seed": 904,
+     "first": false,
+     "status": "success",
+     "seconds": 35.59,
+     "peak_vram_mib": 4203,
+     "peak_ram_mib": 12429
+    }
+   ],
+   "by": "Same Day AI"
+  },
+  {
+   "id": "flux-2-klein-4b-cpu-2026-12-16",
+   "tool": "flux-2-klein-4b",
+   "evidence": "tested",
+   "ok": true,
+   "headline": false,
+   "limited": true,
+   "setup": "Graphics card switched off",
+   "makes": "One picture",
+   "settings_h": "1344 x 768 pixels, 4 steps, ComfyUI",
+   "conditions_note": "Another program was using the processor for part of this test, so the true time may be a little shorter.",
+   "note": "",
+   "date": "2026-12-16 14:34",
+   "hardware": {
+    "type": "gpu",
+    "id": "rtx-4080-laptop",
+    "label": "Our laptop, graphics card switched off",
+    "gpu": "NVIDIA GeForce RTX 4080 Laptop GPU",
+    "vram_mib": 12282,
+    "cpu": "Intel Core i7-14650HX",
+    "ram_gb": 32
+   },
+   "os": "Windows-11-10.0.26300-SP0",
+   "driver": "621.24",
+   "software": {
+    "app": "ComfyUI portable",
+    "comfyui": "0.46.0",
+    "pytorch": "2.14.1+cu130",
+    "flags": [
+     "--cpu"
+    ]
+   },
+   "model_files": {
+    "picture": "flux-2-klein-4b-fp8 (4.07 GB)",
+    "text": "qwen_3_4b_fp4_flux2 (3.85 GB)"
+   },
+   "quantisation": "fp8",
+   "settings": {
+    "width": 1344,
+    "height": 768,
+    "steps": 4
+   },
+   "app_start_s": 12.0,
+   "graphics_memory_already_used_mib": 1224,
+   "runs": [
+    {
+     "seed": 900,
+     "first": true,
+     "status": "success",
+     "seconds": 521.37,
+     "peak_vram_mib": null,
+     "peak_ram_mib": 14690
+    },
+    {
+     "seed": 901,
+     "first": false,
+     "status": "success",
+     "seconds": 392.58,
+     "peak_vram_mib": null,
+     "peak_ram_mib": 14777
+    }
+   ],
+   "by": "Same Day AI"
+  },
+  {
+   "id": "ace-step-1-5-cpu-2026-12-16",
+   "tool": "ace-step-1-5",
+   "evidence": "tested",
+   "ok": true,
+   "headline": false,
+   "limited": true,
+   "setup": "Graphics card switched off",
+   "makes": "A 42-second song",
+   "settings_h": "42 seconds long, 8 steps, ComfyUI",
+   "conditions_note": "Another program was using the processor for part of this test, so the true time may be a little shorter.",
+   "note": "",
+   "date": "2026-12-16 14:50",
+   "hardware": {
+    "type": "gpu",
+    "id": "rtx-4080-laptop",
+    "label": "Our laptop, graphics card switched off",
+    "gpu": "NVIDIA GeForce RTX 4080 Laptop GPU",
+    "vram_mib": 12282,
+    "cpu": "Intel Core i7-14650HX",
+    "ram_gb": 32
+   },
+   "os": "Windows-11-10.0.26300-SP0",
+   "driver": "621.24",
+   "software": {
+    "app": "ComfyUI portable",
+    "comfyui": "0.46.0",
+    "pytorch": "2.14.1+cu130",
+    "flags": [
+     "--cpu"
+    ]
+   },
+   "model_files": {
+    "all in one": "ace_step_1.5_turbo_aio (10 GB)"
+   },
+   "quantisation": "as supplied",
+   "settings": {
+    "seconds_of_audio": 42,
+    "steps": 8
+   },
+   "app_start_s": 6.2,
+   "graphics_memory_already_used_mib": 1237,
+   "runs": [
+    {
+     "seed": 900,
+     "first": true,
+     "status": "success",
+     "seconds": 372.44,
+     "peak_vram_mib": null,
+     "peak_ram_mib": 24037
+    },
+    {
+     "seed": 901,
+     "first": false,
+     "status": "success",
+     "seconds": 352.85,
+     "peak_vram_mib": null,
+     "peak_ram_mib": 19922
+    }
+   ],
+   "by": "Same Day AI"
+  },
+  {
+   "id": "kokoro-82m-processor-2026-12-16",
+   "tool": "kokoro-82m",
+   "evidence": "tested",
+   "ok": true,
+   "headline": true,
+   "limited": false,
+   "setup": "Graphics card switched off",
+   "makes": "About 10 seconds of speech",
+   "settings_h": "English voice, in Microsoft Edge, processor only",
+   "note": "",
+   "date": "2026-12-16",
+   "hardware": {
+    "type": "gpu",
+    "id": "rtx-4080-laptop",
+    "label": "Laptop with the graphics card switched off (Intel Core i7-14650HX)",
+    "gpu": null,
+    "vram_mib": null,
+    "cpu": "Intel Core i7-14650HX",
+    "ram_gb": 32
+   },
+   "os": "Windows 11",
+   "driver": null,
+   "software": {
+    "app": "kokoro-webgpu web page in Microsoft Edge"
+   },
+   "model_files": {
+    "onnx q8": "92 MB"
+   },
+   "quantisation": "q8",
+   "settings": {
+    "speech_seconds": 10
+   },
+   "app_start_s": 10,
+   "runs": [
+    {
+     "status": "success",
+     "seconds": 10.4
+    }
+   ],
+   "other_lengths": [
+    {
+     "speech_seconds": 3,
+     "seconds": 3.4
+    },
+    {
+     "speech_seconds": 6,
+     "seconds": 6.0
+    }
+   ],
+   "by": "Same Day AI"
+  }
+ ]
+}

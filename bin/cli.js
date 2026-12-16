@@ -3,10 +3,12 @@
 //   node bin/cli.js --gpu rtx-3060-12 --ram 32
 //   node bin/cli.js --mac m2 --memory 16
 //   node bin/cli.js --cpu --ram 16 --use coding --context long
+//   node bin/cli.js --gpu rtx-4060 --ram 32 --make pictures
 //   node bin/cli.js --list
 import { readFileSync } from "node:fs";
 import { parseArgs } from "node:util";
-import { estimate, describeRow, formatTps, speedWords, ASSUMPTIONS } from "../src/estimator.js";
+import { estimate, describeRow, formatTps, speedWords, rigFor, ASSUMPTIONS } from "../src/estimator.js";
+import { checkCategory, makeRig, warmSeconds, VERDICTS, BASIS } from "../src/make.js";
 
 const read = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url), "utf8"));
 const data = { models: read("../data/models.json"), hardware: read("../data/hardware.json") };
@@ -22,6 +24,7 @@ Usage
 Options
   --context <n>     tokens, or normal (8192) | long (32768) | very-long (131072)   [normal]
   --use <use>       any | chat | coding | vision | reasoning | agents                [any]
+  --make <what>     pictures | voice | music: check those tools instead of chat models
   --all             also list the models that are too big
   --json            machine-readable output
   --list            list GPU and Mac ids
@@ -36,7 +39,7 @@ try {
       gpu: { type: "string" }, mac: { type: "string" }, memory: { type: "string" }, cpu: { type: "boolean" },
       vram: { type: "string" }, bandwidth: { type: "string" },
       ram: { type: "string" }, "ram-type": { type: "string" }, context: { type: "string" }, use: { type: "string" },
-      all: { type: "boolean" }, json: { type: "boolean" }, list: { type: "boolean" }, help: { type: "boolean", short: "h" },
+      all: { type: "boolean" }, make: { type: "string" }, json: { type: "boolean" }, list: { type: "boolean" }, help: { type: "boolean", short: "h" },
     },
   }));
 } catch (e) {
@@ -61,6 +64,32 @@ else if (args.mac) hardware = { type: "mac", id: args.mac, memory: Number(args.m
 else if (args.cpu) hardware = { type: "cpu" };
 else if (args.vram) hardware = { type: "gpu", vram: Number(args.vram), bandwidth: Number(args.bandwidth) };
 else { console.log(HELP); process.exit(args.json ? 2 : 0); }
+
+if (args.make) {
+  try {
+    // only memory matters here, so a custom card doesn't need a bandwidth
+    if (hardware.type === "gpu" && !hardware.id && !args.bandwidth) hardware.bandwidth = 1;
+    const full = rigFor(hardware, { ram: Number(args.ram || 16), ramType: args["ram-type"] || "unsure" }, data.hardware);
+    const answers = checkCategory(args.make, makeRig(full, hardware.id), read("../data/ai_catalog.json"), read("../data/benchmarks.json"));
+    if (args.json) {
+      console.log(JSON.stringify(answers.map(({ tool, verdict, basis, why, record }) => ({
+        tool: tool.name, verdict, basis, why, secondsMeasured: record ? warmSeconds(record) : null, downloadGb: tool.download_gb, licence: tool.licence, source: tool.repository, checked: tool.checked,
+      })), null, 2));
+    } else {
+      console.log(`\n${full.name}${full.type === "mac" ? "" : ` + ${full.ram} GB RAM`}  ·  ${args.make}`);
+      for (const { tool, verdict, basis, why, record } of answers) {
+        console.log(`\n${tool.name} (${tool.licence_short}): ${VERDICTS[verdict]}  [${BASIS[basis]}]\n  ${why}`);
+        const s = record && warmSeconds(record);
+        if (s) console.log(`  Measured: ${record.makes.toLowerCase()} in ${s[0] === s[1] ? s[0] : s.join(" to ")} seconds (${record.settings_h})`);
+        console.log(`  ${tool.repository}`);
+      }
+    }
+    process.exit(0);
+  } catch (e) {
+    console.error("Error: " + e.message);
+    process.exit(1);
+  }
+}
 
 const ctxArg = args.context || "normal";
 const context = /^\d+$/.test(ctxArg) ? Number(ctxArg) : ctxArg;

@@ -1,14 +1,17 @@
 {
   "name": "can-my-pc-run-ai",
-  "version": "1.1.1",
-  "description": "Estimate which open-source LLMs your GPU, Mac or laptop can run: VRAM, download size and tokens/sec. Powers samedayai.co's free checker.",
+  "version": "1.2.0",
+  "description": "Estimate which open-source LLMs your GPU, Mac or laptop can run: VRAM, download size and tokens/sec, plus picture, voice and music tools. Powers samedayai.co's free checker.",
   "type": "module",
   "main": "src/estimator.js",
   "exports": {
     ".": "./src/estimator.js",
     "./detect": "./src/detect.js",
+    "./make": "./src/make.js",
     "./data/models.json": "./data/models.json",
-    "./data/hardware.json": "./data/hardware.json"
+    "./data/hardware.json": "./data/hardware.json",
+    "./data/ai_catalog.json": "./data/ai_catalog.json",
+    "./data/benchmarks.json": "./data/benchmarks.json"
   },
   "bin": {
     "can-my-pc-run-ai": "bin/cli.js"
@@ -22,7 +25,7 @@
   "engines": {
     "node": ">=18"
   },
-  "keywords": ["llm", "local-ai", "vram", "gpu", "ollama", "llama-cpp", "gguf", "apple-silicon", "estimator"],
+  "keywords": ["llm", "local-ai", "vram", "gpu", "ollama", "llama-cpp", "gguf", "apple-silicon", "estimator", "image-generation", "text-to-speech", "music-generation"],
   "homepage": "https://samedayai.co/tools/can-my-pc-run-ai",
   "repository": {
     "type": "git",
