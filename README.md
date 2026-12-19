@@ -114,19 +114,19 @@ The [demo page](demo/index.html) is a complete example in about 100 lines. It is
 <!-- POPULAR:START -->
 | Setup | AI Power | Run well | Run slower | Top pick (speed) | |
 |---|:-:|:-:|:-:|---|---|
-| NVIDIA RTX 3060 12 GB + 32 GB DDR4 | **6/10** Pro | 21 | 5 | Gemma 4 12B (~21–38 tok/s) | [open](https://samedayai.co/tools/can-my-pc-run-ai?type=gpu&gpu=rtx-3060-12&ram=32&ramtype=ddr4&use=any&ctx=8192&utm_source=github&utm_medium=readme&utm_campaign=can-my-pc-run-ai) |
-| NVIDIA RTX 4060 8 GB + 16 GB DDR5 | **5/10** Pro | 18 | 5 | Gemma 4 12B (~12–23 tok/s) | [open](https://samedayai.co/tools/can-my-pc-run-ai?type=gpu&gpu=rtx-4060&ram=16&ramtype=ddr5&use=any&ctx=8192&utm_source=github&utm_medium=readme&utm_campaign=can-my-pc-run-ai) |
-| NVIDIA RTX 4060 Ti 16 GB + 32 GB DDR5 | **7/10** Pro | 23 | 4 | Devstral Small 2 24B (~7–13 tok/s) | [open](https://samedayai.co/tools/can-my-pc-run-ai?type=gpu&gpu=rtx-4060-ti-16&ram=32&ramtype=ddr5&use=any&ctx=8192&utm_source=github&utm_medium=readme&utm_campaign=can-my-pc-run-ai) |
-| NVIDIA RTX 3090 24 GB + 32 GB DDR4 | **8/10** Beast | 27 | 0 | Gemma 4 31B (~21–39 tok/s) | [open](https://samedayai.co/tools/can-my-pc-run-ai?type=gpu&gpu=rtx-3090&ram=32&ramtype=ddr4&use=any&ctx=8192&utm_source=github&utm_medium=readme&utm_campaign=can-my-pc-run-ai) |
-| NVIDIA RTX 4090 24 GB + 32 GB DDR5 | **8/10** Beast | 27 | 0 | Gemma 4 31B (~22–42 tok/s) | [open](https://samedayai.co/tools/can-my-pc-run-ai?type=gpu&gpu=rtx-4090&ram=32&ramtype=ddr5&use=any&ctx=8192&utm_source=github&utm_medium=readme&utm_campaign=can-my-pc-run-ai) |
-| NVIDIA RTX 5090 32 GB + 64 GB DDR5 | **10/10** Data Centre | 30 | 0 | Ornith 1.5 122B (~10–19 tok/s) | [open](https://samedayai.co/tools/can-my-pc-run-ai?type=gpu&gpu=rtx-5090&ram=64&ramtype=ddr5&use=any&ctx=8192&utm_source=github&utm_medium=readme&utm_campaign=can-my-pc-run-ai) |
-| AMD Radeon RX 7900 XTX 24 GB + 32 GB DDR5 | **8/10** Beast | 27 | 0 | Gemma 4 31B (~21–40 tok/s) | [open](https://samedayai.co/tools/can-my-pc-run-ai?type=gpu&gpu=rx-7900-xtx&ram=32&ramtype=ddr5&use=any&ctx=8192&utm_source=github&utm_medium=readme&utm_campaign=can-my-pc-run-ai) |
+| NVIDIA RTX 3060 12 GB + 32 GB DDR4 | **6/10** Pro | 21 | 6 | Gemma 4 12B (~21–38 tok/s) | [open](https://samedayai.co/tools/can-my-pc-run-ai?type=gpu&gpu=rtx-3060-12&ram=32&ramtype=ddr4&use=any&ctx=8192&utm_source=github&utm_medium=readme&utm_campaign=can-my-pc-run-ai) |
+| NVIDIA RTX 4060 8 GB + 16 GB DDR5 | **5/10** Pro | 18 | 6 | Gemma 4 12B (~12–23 tok/s) | [open](https://samedayai.co/tools/can-my-pc-run-ai?type=gpu&gpu=rtx-4060&ram=16&ramtype=ddr5&use=any&ctx=8192&utm_source=github&utm_medium=readme&utm_campaign=can-my-pc-run-ai) |
+| NVIDIA RTX 4060 Ti 16 GB + 32 GB DDR5 | **7/10** Pro | 23 | 5 | Devstral Small 2 24B (~7–13 tok/s) | [open](https://samedayai.co/tools/can-my-pc-run-ai?type=gpu&gpu=rtx-4060-ti-16&ram=32&ramtype=ddr5&use=any&ctx=8192&utm_source=github&utm_medium=readme&utm_campaign=can-my-pc-run-ai) |
+| NVIDIA RTX 3090 24 GB + 32 GB DDR4 | **8/10** Beast | 28 | 0 | Gemma 4 31B (~21–39 tok/s) | [open](https://samedayai.co/tools/can-my-pc-run-ai?type=gpu&gpu=rtx-3090&ram=32&ramtype=ddr4&use=any&ctx=8192&utm_source=github&utm_medium=readme&utm_campaign=can-my-pc-run-ai) |
+| NVIDIA RTX 4090 24 GB + 32 GB DDR5 | **8/10** Beast | 28 | 0 | Gemma 4 31B (~22–42 tok/s) | [open](https://samedayai.co/tools/can-my-pc-run-ai?type=gpu&gpu=rtx-4090&ram=32&ramtype=ddr5&use=any&ctx=8192&utm_source=github&utm_medium=readme&utm_campaign=can-my-pc-run-ai) |
+| NVIDIA RTX 5090 32 GB + 64 GB DDR5 | **10/10** Data Centre | 31 | 0 | Ornith 1.5 122B (~10–19 tok/s) | [open](https://samedayai.co/tools/can-my-pc-run-ai?type=gpu&gpu=rtx-5090&ram=64&ramtype=ddr5&use=any&ctx=8192&utm_source=github&utm_medium=readme&utm_campaign=can-my-pc-run-ai) |
+| AMD Radeon RX 7900 XTX 24 GB + 32 GB DDR5 | **8/10** Beast | 28 | 0 | Gemma 4 31B (~21–40 tok/s) | [open](https://samedayai.co/tools/can-my-pc-run-ai?type=gpu&gpu=rx-7900-xtx&ram=32&ramtype=ddr5&use=any&ctx=8192&utm_source=github&utm_medium=readme&utm_campaign=can-my-pc-run-ai) |
 | Mac with M2, 16 GB | **2/10** Starter | 12 | 1 | Qwen 3.5 9B (~8–15 tok/s) | [open](https://samedayai.co/tools/can-my-pc-run-ai?type=mac&mac=m2&mem=16&use=any&ctx=8192&utm_source=github&utm_medium=readme&utm_campaign=can-my-pc-run-ai) |
-| Mac with M4 Pro, 48 GB | **7/10** Pro | 26 | 0 | Gemma 4 31B (~7–13 tok/s) | [open](https://samedayai.co/tools/can-my-pc-run-ai?type=mac&mac=m4-pro&mem=48&use=any&ctx=8192&utm_source=github&utm_medium=readme&utm_campaign=can-my-pc-run-ai) |
-| Mac with M4 Max, 128 GB | **10/10** Data Centre | 31 | 0 | Ornith 1.5 122B (~24–45 tok/s) | [open](https://samedayai.co/tools/can-my-pc-run-ai?type=mac&mac=m4-max&mem=128&use=any&ctx=8192&utm_source=github&utm_medium=readme&utm_campaign=can-my-pc-run-ai) |
+| Mac with M4 Pro, 48 GB | **7/10** Pro | 27 | 0 | Gemma 4 31B (~7–13 tok/s) | [open](https://samedayai.co/tools/can-my-pc-run-ai?type=mac&mac=m4-pro&mem=48&use=any&ctx=8192&utm_source=github&utm_medium=readme&utm_campaign=can-my-pc-run-ai) |
+| Mac with M4 Max, 128 GB | **10/10** Data Centre | 32 | 0 | Ornith 1.5 122B (~24–45 tok/s) | [open](https://samedayai.co/tools/can-my-pc-run-ai?type=mac&mac=m4-max&mem=128&use=any&ctx=8192&utm_source=github&utm_medium=readme&utm_campaign=can-my-pc-run-ai) |
 | No graphics card, 16 GB DDR4 | **1/10** Starter | 4 | 9 | Gemma 4 E2B (~8–15 tok/s) | [open](https://samedayai.co/tools/can-my-pc-run-ai?type=cpu&ram=16&ramtype=ddr4&use=any&ctx=8192&utm_source=github&utm_medium=readme&utm_campaign=can-my-pc-run-ai) |
 
-<sub>Normal chat length (8K tokens), any use. 33 models, data from 2026-12-17. Generated by `scripts/gen-readme.mjs`.</sub>
+<sub>Normal chat length (8K tokens), any use. 34 models, data from 2026-12-20. Generated by `scripts/gen-readme.mjs`.</sub>
 <!-- POPULAR:END -->
 
 ## Pictures, voice and music
@@ -327,6 +327,7 @@ The data is refreshed when the live tool's data changes. Spotted a wrong number?
 | Inkling 2 Mini | Thinking Machines | chat, vision | 26B (5.4B active) | 17.6 GB | 22.9 GB | [HF](https://huggingface.co/unsloth/Inkling-2-Mini-GGUF) |
 | Qwen 3.8 27B | Alibaba Qwen | chat, reasoning | 27B | 17.7 GB | 29.1 GB | [HF](https://huggingface.co/unsloth/Qwen3.8-27B-GGUF) |
 | Qwen3.5 27B | Alibaba Qwen | chat | 28B | 17.6 GB | 28.6 GB | [HF](https://huggingface.co/unsloth/Qwen3.5-27B-GGUF) |
+| Muse Glimmer 1.5 30B | Meta | chat, coding, vision | 28B | 15.7 GB | 29.6 GB | [HF](https://huggingface.co/unsloth/Muse-Glimmer-1.5-30B-GGUF) |
 | Qwen3 Coder 30B-A3B | Alibaba Qwen | coding | 31B (3B active) | 17.7 GB | 32.5 GB | [HF](https://huggingface.co/unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF) |
 | Gemma 4 31B | Google | chat, vision | 31B | 18.8 GB | 33.1 GB | [HF](https://huggingface.co/unsloth/gemma-4-31B-it-GGUF) |
 | Nemotron 3.5 Lightning 30B-A3B | NVIDIA | chat, reasoning | 33B (3B active) | 25.5 GB | 35.0 GB | [HF](https://huggingface.co/unsloth/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF) |
@@ -340,7 +341,7 @@ The data is refreshed when the live tool's data changes. Spotted a wrong number?
 | GLM 5.3 Flash | Z.ai | chat, coding | 321B (18B active) | 199.7 GB | 341.0 GB | [HF](https://huggingface.co/unsloth/GLM-5.3-Flash-GGUF) |
 | DeepSeek V4.1 Flash | DeepSeek | chat, coding, vision | 763B (16B active) | 506.9 GB | 514.5 GB | [HF](https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1214-GGUF) |
 
-<sub>Download = the GGUF file(s) for that quality level, summed from the Hugging Face file list (vision add-ons and draft models left out). "Q4" is the balanced file (for example UD-Q4_K_XL or Q4_K_M), "Q8" the best (Q8_0 or the nearest). Updated 2026-12-17.</sub>
+<sub>Download = the GGUF file(s) for that quality level, summed from the Hugging Face file list (vision add-ons and draft models left out). "Q4" is the balanced file (for example UD-Q4_K_XL or Q4_K_M), "Q8" the best (Q8_0 or the nearest). Updated 2026-12-20.</sub>
 <!-- MODELS:END -->
 
 ## Hardware

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17",
+ "updated": "2026-12-20",
  "source": "Hugging Face (file sizes of public GGUF downloads)",
  "models": [
   {
@@ -960,6 +960,34 @@
    "max_ctx": 40960,
    "params_b": 2.0,
    "active_b": 2.0
+  },
+  {
+   "repo": "unsloth/Muse-Glimmer-1.5-30B-GGUF",
+   "name": "Muse Glimmer 1.5 30B",
+   "maker": "Meta",
+   "uses": [
+    "chat",
+    "coding",
+    "vision"
+   ],
+   "updated": "2026-12-19",
+   "files": {
+    "small": {
+     "quant": "UD-Q3_K_XL",
+     "gb": 14.12
+    },
+    "balanced": {
+     "quant": "UD-Q4_K_XL",
+     "gb": 15.69
+    },
+    "best": {
+     "quant": "Q8_0",
+     "gb": 29.61
+    }
+   },
+   "base": "quantized:meta-models/Muse-Glimmer-1.5-30B",
+   "active_b": 27.9,
+   "params_b": 27.9
   }
  ]
 }
