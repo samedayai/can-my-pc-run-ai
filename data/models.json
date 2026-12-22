@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21",
+ "updated": "2026-12-23",
  "source": "Hugging Face (file sizes of public GGUF downloads)",
  "models": [
   {
@@ -970,7 +970,7 @@
     "coding",
     "vision"
    ],
-   "updated": "2026-12-19",
+   "updated": "2026-12-21",
    "files": {
     "small": {
      "quant": "UD-Q3_K_XL",
@@ -998,6 +998,8 @@
     "vision"
    ],
    "base": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+   "params_b": 95.2,
+   "active_b": 6.7,
    "updated": "2026-12-19",
    "files": {
     "small": {
@@ -1008,9 +1010,7 @@
      "quant": "UD-Q4_K_XL",
      "gb": 53.38
     }
-   },
-   "active_b": 6.7,
-   "params_b": 95.2
+   }
   }
  ]
 }
